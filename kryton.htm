@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krypton (Kr - 36) — Khám Phá Khí Hiếm Nhóm 18</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        kr36: {
+                            cyan: '#06b6d4',
+                            violet: '#8b5cf6',
+                            emerald: '#10b981',
+                            indigo: '#6366f1',
+                        }
+                    },
+                    boxShadow: {
+                        'kr-cyan': '0 0 28px rgba(6, 182, 212, 0.34), 0 0 56px rgba(16, 185, 129, 0.20)',
+                        'kr-violet': '0 0 28px rgba(139, 92, 246, 0.34), 0 0 56px rgba(99, 102, 241, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Nền lưới 44px x 44px chuẩn Scientific Glassmorphism trên slate-950 */
+        .scientific-grid {
+            background-color: #020617;
+            background-image: linear-gradient(to right, rgba(6, 182, 212, 0.10) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(139, 92, 246, 0.09) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+
+        /* Thẻ kính mờ bán trong suốt */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.64);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .glass-card-xl {
+            background: rgba(15, 23, 42, 0.80);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+        }
+
+        /* Huy hiệu Kr-36 gradient cyan -> emerald -> violet -> indigo */
+        .kr-badge-grad {
+            background: linear-gradient(135deg, #06b6d4, #10b981, #8b5cf6, #6366f1);
+        }
+    </style>
+</head>
+<body class="scientific-grid text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+    <!-- Các vầng sáng nền phản ánh quang phổ phóng điện cyan, ngọc lục bảo và tím của Krypton -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-44 -left-44 w-[32rem] h-[32rem] bg-cyan-500/14 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-44 w-[36rem] h-[36rem] bg-violet-500/14 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-emerald-500/12 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH PHÍA TRÊN (#top) -->
+    <nav id="top" class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-cyan-500/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Huy hiệu thương hiệu Kr - 36 -->
+                <a href="#top" class="flex items-center gap-3 group flex-shrink-0">
+                    <span class="kr-badge-grad px-3 h-9 rounded-xl flex items-center justify-center text-slate-950 font-mono font-extrabold text-xs sm:text-sm tracking-tight shadow-kr-cyan group-hover:scale-105 transition-transform">
+                        Kr - 36
+                    </span>
+                    <div class="hidden sm:flex flex-col">
+                        <span class="font-bold tracking-wider text-white text-sm leading-none">
+                            KRYPTON (Kr — 36)
+                        </span>
+                        <span class="text-[10px] font-mono text-cyan-300 tracking-widest mt-0.5">
+                            Chu kỳ 4 · Nhóm 18 · [Ar] 3d¹⁰ 4s² 4p⁶
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 5 liên kết điều hướng mục chính -->
+                <div class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-cyan-300 transition-colors">Tổng quan</a>
+                    <a href="#atom" class="hover:text-emerald-300 transition-colors">Cấu trúc nguyên tử</a>
+                    <a href="#history" class="hover:text-violet-300 transition-colors">Lịch sử &amp; Quang phổ</a>
+                    <a href="#lab" class="hover:text-cyan-300 transition-colors">Phòng thí nghiệm</a>
+                    <a href="#applications" class="hover:text-indigo-300 transition-colors">Ứng dụng</a>
+                </div>
+
+                <!-- Nút nhảy nhanh tới #quiz -->
+                <div class="flex items-center">
+                    <a href="#quiz" class="px-3.5 py-1.5 rounded-xl bg-violet-500/15 border border-violet-400/45 text-violet-200 hover:bg-violet-500/25 hover:shadow-kr-violet transition-all flex items-center gap-1.5 text-xs sm:text-sm font-mono font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Kiểm tra nhanh</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. TỔNG QUAN & HERO (#overview) -->
+    <header id="overview" class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Cột trái: Tiêu đề chính, giới thiệu ngắn gọn, dải 6 chỉ số -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-cyan-500/35 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-cyan-200">Khí hiếm Nhóm 18 · Chu kỳ 4 · 83,798 u</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-violet-300">Ramsay &amp; Travers (1898) • Laser KrF (248 nm)</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        <span>Krypton (Kr — 36)</span>
+                        <span class="block text-xl sm:text-2xl lg:text-3xl font-bold mt-2 bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-emerald-300 to-violet-300">
+                            Khí hiếm Nhóm 18, chuẩn mét ⁸⁶Kr (1960–1983) &amp; laser excimer KrF (248 nm)
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300/95 text-base sm:text-lg max-w-3xl leading-relaxed">
+                        <strong class="text-white">Krypton (Kr, Z = 36)</strong> là khí hiếm <strong class="text-cyan-300">Nhóm 18</strong> được <strong class="text-emerald-300">William Ramsay</strong> và <strong class="text-violet-300">Morris Travers</strong> khám phá năm <strong class="text-white">1898</strong> qua chưng cất phân đoạn không khí lỏng. Với cấu hình bão hòa <span class="font-mono text-cyan-300">[Ar] 3d¹⁰ 4s² 4p⁶</span>, Krypton trơ hóa học ở điều kiện thường, từng làm chuẩn định nghĩa mét quốc tế giai đoạn <strong class="text-amber-300">1960–1983</strong> dựa trên vạch bức xạ <span class="font-mono text-emerald-300">605,78 nm</span> của đồng vị <span class="font-mono text-cyan-300">⁸⁶Kr</span>, và là môi trường hoạt chất quan trọng trong <strong class="text-violet-300">laser excimer KrF (248 nm)</strong> cho quang khắc bán dẫn tinh vi.
+                    </p>
+
+                    <!-- Nút điều hướng nhanh -->
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <a href="#atom" class="px-6 py-3.5 rounded-xl kr-badge-grad text-slate-950 font-bold text-sm sm:text-base shadow-kr-cyan hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>
+                            </svg>
+                            <span>Mô Hình Nguyên Tử ⁸⁴Kr</span>
+                        </a>
+                        <a href="#lab" class="px-6 py-3.5 rounded-xl glass-card border border-violet-400/45 hover:border-violet-400 text-violet-200 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                            <span>Phòng Thí Nghiệm Phóng Điện &amp; KrF₂</span>
+                        </a>
+                    </div>
+
+                    <!-- Dải 6 chỉ số vật lý & nguyên tử -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-4">
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800/80 hover:border-cyan-400/50 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Ký hiệu &amp; Z = 36</div>
+                            <div class="text-[11px] font-mono font-extrabold text-cyan-300 mt-1.5">[Ar] 3d¹⁰ 4s² 4p⁶</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Chu kỳ 4 · Nhóm 18</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800/80 hover:border-emerald-400/50 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nguyên tử khối</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-emerald-300 mt-1.5">83,798 u</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">6 đồng vị bền</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800/80 hover:border-violet-400/50 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nhiệt độ nóng chảy</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-violet-300 mt-1.5">−157,37 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">115,78 K</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800/80 hover:border-indigo-400/50 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nhiệt độ sôi</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-indigo-300 mt-1.5">−153,415 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">119,735 K</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800/80 hover:border-cyan-400/50 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Khối lượng riêng</div>
+                            <div class="text-[11px] font-mono font-extrabold text-cyan-300 mt-1.5">3,749 g/L (STP)</div>
+                            <div class="text-[10px] text-emerald-200/85 mt-0.5">~2,413 g/cm³ lỏng</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800/80 hover:border-violet-400/50 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Độ âm điện Pauling</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-violet-300 mt-1.5">3,00</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">KrF₂ ở điều kiện đặc biệt</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ tuần hoàn hai chế độ tương tác Kr - 36 -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div id="kr36PeriodicTile" role="button" tabindex="0"
+                        title="Nhấp hoặc bấm Đổi chế độ thẻ để chuyển giữa Khí hiếm Nhóm 18 & Laser KrF và Đồng vị 84Kr ~57,0% & Chuẩn mét 86Kr"
+                        class="relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card-xl border-2 border-cyan-400/65 shadow-kr-cyan transition-all duration-500 hover:scale-[1.02]">
+
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Ô nguyên tố · Kr - 36</div>
+                                <span id="tileZ36" class="font-mono text-4xl font-extrabold text-cyan-300 transition-colors">36</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="tileBadge36" class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 font-mono text-[10px] border border-cyan-400/40 transition-all">
+                                    Khí hiếm Nhóm 18 &amp; Laser KrF
+                                </span>
+                                <div class="text-xs font-mono text-slate-400 mt-1.5">83,798 • 2, 8, 18, 8</div>
+                            </div>
+                        </div>
+
+                        <div class="my-5 text-center">
+                            <div id="tileSymbol36" class="text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-cyan-200 to-emerald-300 drop-shadow-[0_0_20px_rgba(6,182,212,0.65)] transition-all duration-500">
+                                Kr
+                            </div>
+                            <div class="text-xl font-bold tracking-widest text-white uppercase mt-1.5">
+                                Krypton
+                            </div>
+                            <div id="tileSub36" class="text-xs font-mono text-cyan-300 mt-1">
+                                [Ar] 3d¹⁰ 4s² 4p⁶ • Laser excimer KrF 248 nm
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-2xl bg-slate-950/90 border border-slate-800/90 space-y-1.5 text-[11px] font-mono">
+                            <div class="flex justify-between">
+                                <span id="tileKey1Label" class="text-slate-400">Năng lượng ion hóa I₁:</span>
+                                <span id="tileKey1Val" class="text-emerald-300 font-bold">1350,8 kJ/mol</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span id="tileKey2Label" class="text-slate-400">Họ Nhóm 18:</span>
+                                <span id="tileKey2Val" class="text-violet-300 font-bold">He–Ne–Ar–Kr–Xe–Rn</span>
+                            </div>
+                            <div id="tileSummary36" class="text-slate-300 font-sans pt-1 border-t border-slate-800/70">
+                                Lớp vỏ hóa trị 4s² 4p⁶ bão hòa 8 electron; kết hợp với flo trong laser excimer KrF phát bức xạ UV sâu 248 nm.
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <button type="button" id="toggleKr36TileBtn"
+                                class="w-full py-2 px-3 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/45 text-violet-200 font-mono text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                                <svg class="w-3.5 h-3.5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                                </svg>
+                                <span>Đổi chế độ thẻ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- 3. CẤU TRÚC NGUYÊN TỬ & LỚP VỎ ⁸⁴Kr TƯƠNG TÁC (#atom) -->
+        <section id="atom" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full kr-badge-grad shadow-kr-cyan"></span>
+                        Cấu Trúc Nguyên Tử &amp; Lớp Vỏ ⁸⁴Kr Tương Tác
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Hạt nhân đồng vị <span class="text-emerald-300 font-mono">⁸⁴Kr (~57,0%)</span> gồm <span class="text-cyan-300 font-mono">36 proton</span> và <span class="text-slate-200 font-mono">48 neutron</span> tại tâm, bao quanh bởi <span class="text-violet-300 font-mono">36 electron</span> trên 4 lớp (<span class="font-mono text-white">K=2, L=8, M=18, N=8</span>) với lớp hóa trị <span class="font-mono text-emerald-300">4s² 4p⁶</span> được làm nổi bật.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 glass-card px-3.5 py-2 rounded-xl border border-slate-800/80">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> Proton (36)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Neutron (48)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-[0_0_8px_#10b981]"></span> Hóa trị 4s² 4p⁶ (8 e⁻)</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 glass-card border border-slate-800/80 rounded-3xl p-4 sm:p-6">
+                <!-- Khung Canvas Nguyên tử 84Kr -->
+                <div class="lg:col-span-7 relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[440px] sm:min-h-[520px]" id="kr36-atom-wrapper">
+                    <canvas id="kr36AtomCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- HUD thông tin nguyên tử -->
+                    <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] sm:text-xs bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 space-y-0.5 max-w-[94%]">
+                        <div class="text-slate-300">HẠT NHÂN ⁸⁴Kr: <span class="text-emerald-300">36 proton + 48 neutron (~57,0%)</span></div>
+                        <div id="kr36PulseHud" class="text-cyan-300">CẤU HÌNH: [Ar] 3d¹⁰ 4s² 4p⁶ • LỚP N BÃO HÒA 8 ELECTRON</div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển & chọn lớp vỏ (K, L, M, N) -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4 bg-slate-900/85 p-5 rounded-2xl border border-slate-800/80">
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                            <h3 class="font-bold text-white text-base sm:text-lg flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+                                </svg>
+                                <span>Điều Khiển ⁸⁴Kr</span>
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" id="kr36PhotoPulseBtn"
+                                    class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-mono text-[11px] font-bold hover:bg-emerald-500/30 transition-all flex items-center gap-1 cursor-pointer">
+                                    <svg class="w-3.5 h-3.5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                    </svg>
+                                    <span>Xung phóng điện Kr I (557,0 nm / 587,1 nm)</span>
+                                </button>
+                                <button type="button" id="kr36PlayPauseBtn"
+                                    class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold hover:bg-cyan-500/30 transition-all cursor-pointer">
+                                    Tạm dừng
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quỹ đạo -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label for="kr36SpeedSlider" class="text-slate-300 font-medium">Tốc độ quay quỹ đạo electron</label>
+                                <span id="kr36SpeedValue" class="font-mono text-cyan-300 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="kr36SpeedSlider" min="0.2" max="2.5" step="0.1" value="1"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400">
+                        </div>
+
+                        <!-- Chuyển đổi phép chiếu 2D / 3D -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Phép chiếu quỹ đạo</div>
+                                <div class="text-[11px] text-slate-400">Quỹ đạo elip nghiêng 3D hoặc đồng tâm 2D</div>
+                            </div>
+                            <button type="button" id="toggleKr363DBtn"
+                                class="px-3 py-1 rounded-lg bg-violet-500/20 border border-violet-400/45 text-violet-200 font-mono text-xs font-bold hover:bg-violet-500/30 transition-all cursor-pointer">
+                                2D / 3D: 3D
+                            </button>
+                        </div>
+
+                        <!-- Bật/tắt quỹ đạo -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Hiển thị đường quỹ đạo</div>
+                                <div class="text-[11px] text-slate-400">4 lớp K=2, L=8, M=18, N=8</div>
+                            </div>
+                            <button type="button" id="toggleKr36OrbitsBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-cyan-500 transition-colors duration-200">
+                                <span id="toggleKr36OrbitsKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Nhấn mạnh lớp hóa trị 4s² 4p⁶ -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Nhấn mạnh hóa trị 4s² 4p⁶</div>
+                                <div class="text-[11px] text-slate-400">8 electron lớp N bão hòa</div>
+                            </div>
+                            <button type="button" id="toggleKr36ValenceBtn"
+                                class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-mono text-xs font-bold hover:bg-emerald-500/30 transition-all cursor-pointer">
+                                4s²4p⁶: Bật
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bộ chọn lớp vỏ (K, L, M, N) & thẻ thông tin tiếng Việt -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2.5">
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400 uppercase">Chọn lớp electron (K → N)</span>
+                            <span class="text-cyan-300 font-bold">Tổng: 36 e⁻</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center font-mono">
+                            <button type="button" data-kr-shell="K"
+                                class="kr-shell-item p-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-400/60 transition-all cursor-pointer">
+                                <div class="text-[10px] text-slate-400">Lớp K (n=1)</div>
+                                <div class="text-xs font-bold text-white mt-0.5">2 e⁻ (1s²)</div>
+                            </button>
+                            <button type="button" data-kr-shell="L"
+                                class="kr-shell-item p-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-400/60 transition-all cursor-pointer">
+                                <div class="text-[10px] text-slate-400">Lớp L (n=2)</div>
+                                <div class="text-xs font-bold text-white mt-0.5">8 e⁻ (2s²2p⁶)</div>
+                            </button>
+                            <button type="button" data-kr-shell="M"
+                                class="kr-shell-item p-2 rounded-xl bg-indigo-950/60 border border-indigo-400/50 hover:border-indigo-300 transition-all cursor-pointer">
+                                <div class="text-[10px] text-indigo-300">Lớp M (n=3)</div>
+                                <div class="text-xs font-bold text-indigo-200 mt-0.5">18 e⁻ (3d¹⁰)</div>
+                            </button>
+                            <button type="button" data-kr-shell="N"
+                                class="kr-shell-item p-2 rounded-xl bg-emerald-950/85 border-2 border-emerald-400 transition-all cursor-pointer">
+                                <div class="text-[10px] text-emerald-300">Lớp N (n=4)</div>
+                                <div class="text-xs font-bold text-emerald-200 mt-0.5">Hóa trị 4s²4p⁶</div>
+                            </button>
+                        </div>
+
+                        <!-- Thẻ thông tin lớp vỏ & hạt nhân 84Kr -->
+                        <div id="kr36ShellDetail" class="text-xs text-slate-300 font-sans bg-slate-900/80 p-3 rounded-xl border border-slate-800/80 leading-relaxed">
+                            <strong class="text-emerald-300 font-mono">Lớp N (n=4 — Hóa trị • 8 e⁻ — 4s² 4p⁶):</strong> Lớp vỏ ngoài cùng bão hòa 8 electron tạo sự bền vững hóa học đặc trưng của khí hiếm; hạt nhân <span class="font-mono text-cyan-300">⁸⁴Kr</span> có 36 proton và 48 neutron, khi kích thích phóng điện phát xạ mạnh ở <span class="font-mono text-emerald-300">557,0 nm</span> và <span class="font-mono text-amber-300">587,1 nm</span>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LỊCH SỬ, ĐỒNG VỊ & BIỂU ĐỒ QUANG PHỔ TƯƠNG TÁC (#history) -->
+        <section id="history" class="scroll-mt-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Cột trái: Mốc lịch sử 1898, chuẩn mét 1960–1983, KrF2 (1963) & laser KrF (248 nm) -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800/80 hover:border-cyan-400/45 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-300">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white">Mốc Lịch Sử Khám Phá, Chuẩn Mét ⁸⁶Kr &amp; Laser KrF</h2>
+                                <p class="text-xs font-mono text-slate-400">1898 • 1960–1983 • 1963 • Quang khắc 248 nm</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                <strong class="text-cyan-300">Năm 1898:</strong> <strong class="text-white">William Ramsay</strong> và <strong class="text-emerald-300">Morris Travers</strong> phát hiện Krypton (từ tiếng Hy Lạp <em class="text-violet-300">kryptos</em> — “ẩn giấu”) trong cặn bay hơi cuối cùng của không khí lỏng, nhận ra qua các vạch quang phổ sáng rõ màu xanh lục và vàng lục.
+                            </p>
+                            <p>
+                                <strong class="text-amber-300">Giai đoạn 1960–1983:</strong> Hội nghị Cân đo Quốc tế định nghĩa <strong class="text-white">1 mét</strong> bằng <span class="font-mono text-emerald-300">1 650 763,73</span> bước sóng trong chân không của bức xạ ứng với chuyển dịch giữa các mức <span class="font-mono text-cyan-300">2p₁₀</span> và <span class="font-mono text-violet-300">5d₅</span> của nguyên tử <strong class="text-white">⁸⁶Kr</strong> (<span class="font-mono text-amber-300">605,78 nm</span>).
+                            </p>
+                            <p>
+                                <strong class="text-violet-300">Năm 1963 &amp; Công nghệ laser KrF:</strong> Hợp chất <span class="font-mono text-violet-300">KrF₂</span> được tổng hợp thành công, mở rộng hóa học khí hiếm; trong công nghiệp bán dẫn, <strong class="text-indigo-300">laser excimer KrF</strong> phát tia tử ngoại <span class="font-mono text-cyan-300">248 nm</span> phục vụ quang khắc mạch tích hợp độ phân giải cao.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-cyan-950/35 border border-cyan-400/25 text-xs text-cyan-200 flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-emerald-300 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        <span><strong>Chuẩn ⁸⁶Kr (1960–1983):</strong> <span class="font-mono text-amber-300">1 m = 1 650 763,73</span> bước sóng chân không (≈ 605,78021 nm), đặt nền móng cho đo lường quang học hiện đại.</span>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Đặc tính đồng vị, trạng thái & tương tác hóa học -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800/80 hover:border-violet-400/45 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-400/35 flex items-center justify-center text-violet-300">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white">Đồng Vị ⁸⁴Kr / ⁸⁶Kr &amp; Tính Chất Khí Hiếm</h2>
+                                <p class="text-xs font-mono text-slate-400">6 đồng vị bền • Khí đơn nguyên tử • Nhóm 18</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Đồng vị bền dồi dào nhất (⁸⁴Kr)</span>
+                                <span class="font-mono font-bold text-emerald-300">~57,0% (36p + 48n)</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Đồng vị chuẩn đo lường (⁸⁶Kr)</span>
+                                <span class="font-mono font-bold text-cyan-300">~17,3% • Vạch 605,78 nm</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Hàm lượng trong không khí khô</span>
+                                <span class="font-mono font-bold text-violet-300">~1,14 ppm theo thể tích</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Năng lượng ion hóa thứ nhất (I₁)</span>
+                                <span class="font-mono font-bold text-indigo-300">1350,8 kJ/mol</span>
+                            </li>
+                            <li class="flex justify-between py-2">
+                                <span class="text-slate-400">Hợp chất &amp; trạng thái kích thích</span>
+                                <span class="font-mono font-bold text-amber-300">KrF₂ • Excimer KrF* (248 nm)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
+                        <span>Độ dẫn nhiệt khí thấp (0 °C): 0,00943 W/(m·K)</span>
+                        <span class="text-violet-300">Đồng vị phóng xạ: ⁸¹Kr, ⁸⁵Kr</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Tab tương tác & Biểu đồ Canvas (Quang phổ vạch Kr I, Phổ đồng vị & 86Kr, Laser Excimer KrF (248 nm), Hợp chất KrF2 & Độ phân cực) -->
+            <div class="rounded-3xl glass-card border border-cyan-500/30 p-6 sm:p-8 shadow-kr-cyan space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-cyan-300">4 Chế độ biểu đồ quang phổ &amp; hóa lý Krypton (Kr - 36)</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Phổ Vạch Kr I, Đồng Vị &amp; ⁸⁶Kr, Laser Excimer KrF (248 nm) &amp; Hợp Chất KrF₂
+                        </h3>
+                    </div>
+
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnKrTabSpec"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 transition-all cursor-pointer">
+                            Quang phổ vạch Kr I
+                        </button>
+                        <button type="button" id="btnKrTabIso"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-emerald-300 hover:text-white transition-all cursor-pointer">
+                            Phổ đồng vị &amp; ⁸⁶Kr
+                        </button>
+                        <button type="button" id="btnKrTabLaser"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-violet-300 hover:text-white transition-all cursor-pointer">
+                            Laser Excimer KrF (248 nm)
+                        </button>
+                        <button type="button" id="btnKrTabKrf2"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer">
+                            Hợp chất KrF₂ &amp; Độ phân cực
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Cột thông tin tab đang chọn -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span id="krStateSwatch" class="w-6 h-6 rounded-full bg-cyan-400 shadow-[0_0_16px_rgba(6,182,212,0.85)] flex-shrink-0 transition-all"></span>
+                            <span id="krStateBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold">
+                                Quang phổ vạch Kr I • 427 – 811 nm
+                            </span>
+                        </div>
+
+                        <h4 id="krStateTitle" class="text-xl font-bold text-white">
+                            Các Vạch Phát Xạ Đặc Trưng Của Nguyên Tử Krypton Trung Hòa (Kr I)
+                        </h4>
+
+                        <p id="krStateDesc" class="text-sm text-slate-300 leading-relaxed">
+                            Khi phóng điện qua khí Krypton, nguyên tử <strong class="text-cyan-300">Kr I</strong> phát ra các vạch nổi bật gồm <span class="font-mono text-violet-300">427,4 nm</span> (tím), <strong class="text-emerald-300">557,0 nm</strong> (xanh lục chói), <strong class="text-amber-300">587,1 nm</strong> (vàng lục), <span class="font-mono text-cyan-300">605,78 nm</span> (đỏ–cam chuẩn ⁸⁶Kr) và các vạch cận hồng ngoại mạnh <span class="font-mono text-indigo-300">760,2 nm</span>, <span class="font-mono text-rose-300">810,4 nm</span>.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs font-mono">
+                            <div class="text-slate-400">Thông số chính:</div>
+                            <div id="krStateHighlight" class="text-emerald-300 font-bold text-sm">557,0 nm (Lục) • 587,1 nm (Vàng lục) • 760,2 &amp; 810,4 nm</div>
+                            <div id="krStateNote" class="text-slate-400 font-sans pt-1">
+                                Di chuyển con trỏ chuột qua biểu đồ để đọc giá trị chính xác tại từng bước sóng hoặc điều kiện.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ Canvas tương tác với đường gióng crosshair -->
+                    <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div id="krChartHeaderTitle" class="text-xs font-mono font-bold text-white">
+                                    QUANG PHỔ VẠCH PHÁT XẠ Kr I (400 – 850 nm)
+                                </div>
+                                <div id="krSpecHoverReadout" class="text-[11px] font-mono text-cyan-300 mt-0.5">
+                                    Di chuột trên biểu đồ để kích hoạt đường gióng crosshair và số đọc trực tiếp
+                                </div>
+                            </div>
+                            <span id="krSpecModeTag" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 font-mono text-[11px] self-start sm:self-auto">
+                                Kr I • 400–850 nm
+                            </span>
+                        </div>
+                        <canvas id="krSpectrumCanvas" class="w-full h-56 sm:h-64 block cursor-crosshair"></canvas>
+                        <div class="flex flex-wrap justify-between text-[11px] font-mono text-slate-400 pt-1">
+                            <span id="krCurveLegend" class="text-cyan-300 font-bold">● Cột/đường biểu diễn: Cường độ &amp; thông số quang phổ Kr</span>
+                            <span id="krAxisLegend" class="text-emerald-300">● Crosshair tương tác thời gian thực</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PHÒNG THÍ NGHIỆM ẢO HAI CHẾ ĐỘ (#lab) -->
+        <section id="lab" class="scroll-mt-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-indigo-950/35 glass-card-xl border border-cyan-500/35 p-6 sm:p-10 shadow-kr-cyan">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/90 border border-cyan-400/40 text-cyan-200 text-xs font-mono mb-2.5">
+                            <span>PHÒNG THÍ NGHIỆM ẢO HAI CHẾ ĐỘ • Kr - 36</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+                            Mô Phỏng Phóng Điện, Chưng Cất Phân Đoạn, Hấp Phụ &amp; KrF₂
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+                            Chuyển đổi giữa <strong class="text-cyan-300">Chế độ 1: Phóng điện &amp; Chưng cất phân đoạn</strong> (dòng điện <span class="font-mono text-emerald-300">5–50 mA</span>, áp suất <span class="font-mono text-cyan-300">0,5–10 Torr</span>, tầng phân đoạn <span class="font-mono text-violet-300">Ngưng tụ Kr (-153 °C) / Loại O2/N2 (-190 °C) / Tách tinh khiết Kr/Xe</span>) và <strong class="text-violet-300">Chế độ 2: Hấp phụ &amp; Ứng dụng laser/KrF2</strong> (nhiệt độ <span class="font-mono text-cyan-300">77 K – 320 K</span>, chế độ <span class="font-mono text-emerald-300">Hấp phụ Zeolit / Than hoạt tính / Đo giao thoa chuẩn 86Kr / Tổng hợp KrF2 nhiệt / quang hóa</span>) cùng bảng so sánh <strong class="text-white">Nhóm 18</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Bộ chuyển đổi 2 chế độ phòng thí nghiệm -->
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnKrLabMode1"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 shadow-kr-cyan transition-all cursor-pointer">
+                            Phóng điện &amp; Chưng cất phân đoạn
+                        </button>
+                        <button type="button" id="btnKrLabMode2"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-violet-300 hover:text-white transition-all cursor-pointer">
+                            Hấp phụ &amp; Ứng dụng laser/KrF2
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-stretch">
+                    <!-- Cột điều khiển & chỉ số đầu ra trực tiếp -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+
+                        <!-- Bảng điều khiển Chế độ 1: Phóng điện & Chưng cất phân đoạn -->
+                        <div id="krDischargePanel" class="bg-slate-950/90 p-5 rounded-2xl border border-cyan-500/30 space-y-4">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <label for="krCurrentSlider" class="text-xs sm:text-sm font-semibold text-white">Dòng điện phóng điện (5 – 50 mA):</label>
+                                    <span id="krCurrentVal" class="text-base font-mono font-extrabold text-cyan-300">28,0 mA</span>
+                                </div>
+                                <input type="range" id="krCurrentSlider" min="5" max="50" step="0.5" value="28"
+                                    class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-cyan-400 via-emerald-400 to-violet-500 accent-white">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <label for="krPressureSlider" class="text-xs sm:text-sm font-semibold text-white">Áp suất khí (0,5 – 10 Torr):</label>
+                                    <span id="krPressureVal" class="text-base font-mono font-extrabold text-emerald-300">4,5 Torr</span>
+                                </div>
+                                <input type="range" id="krPressureSlider" min="0.5" max="10" step="0.1" value="4.5"
+                                    class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 accent-white">
+                            </div>
+
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white mb-1.5">Tầng chưng cất phân đoạn:</div>
+                                <div class="grid grid-cols-3 gap-1.5 font-mono text-[10.5px]">
+                                    <button type="button" id="btnStageCondense"
+                                        class="py-2 px-1.5 rounded-xl bg-cyan-400 text-slate-950 font-bold transition-all cursor-pointer">
+                                        Ngưng tụ Kr (-153 °C)
+                                    </button>
+                                    <button type="button" id="btnStageStripO2N2"
+                                        class="py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-emerald-300 hover:border-emerald-400/50 font-bold transition-all cursor-pointer">
+                                        Loại O2/N2 (-190 °C)
+                                    </button>
+                                    <button type="button" id="btnStagePurifyKrXe"
+                                        class="py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-violet-300 hover:border-violet-400/50 font-bold transition-all cursor-pointer">
+                                        Tách tinh khiết Kr/Xe
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Chỉ số đầu ra trực tiếp Chế độ 1 -->
+                            <div class="p-3.5 rounded-xl bg-cyan-950/25 border border-cyan-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-400">Vạch phát xạ ưu thế:</span>
+                                    <span id="krDominantLineReadout" class="text-emerald-300 font-bold text-right">557,0 nm &amp; 587,1 nm</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Độ tinh khiết phân đoạn Kr:</span>
+                                    <span id="krPurityReadout" class="text-cyan-300 font-bold">99,4% Kr</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Cường độ bức xạ tương đối:</span>
+                                    <span id="krIntensityReadout" class="text-violet-300 font-bold">76,8%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng điều khiển Chế độ 2: Hấp phụ & Ứng dụng laser/KrF2 + Bảng Nhóm 18 -->
+                        <div id="krAdsorbPanel" class="hidden bg-slate-950/90 p-5 rounded-2xl border border-violet-500/35 space-y-4">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="krTempKelvinSlider" class="text-xs sm:text-sm font-semibold text-white">Nhiệt độ hệ (77 K – 320 K):</label>
+                                    <span id="krTempKelvinVal" class="text-lg font-mono font-extrabold text-cyan-300">120 K (−153 °C)</span>
+                                </div>
+                                <input type="range" id="krTempKelvinSlider" min="77" max="320" step="1" value="120"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-cyan-400 via-emerald-400 to-violet-500 accent-white">
+                            </div>
+
+                            <div>
+                                <div class="text-xs font-semibold text-white mb-1.5">Chế độ khảo sát (77 K – 320 K):</div>
+                                <div class="grid grid-cols-3 gap-1.5 font-mono text-[10px]">
+                                    <button type="button" id="btnModeAdsorb"
+                                        class="py-1.5 px-1.5 rounded-xl bg-emerald-400 text-slate-950 font-bold transition-all cursor-pointer">
+                                        Hấp phụ Zeolit / Than hoạt tính
+                                    </button>
+                                    <button type="button" id="btnModeInterferometry"
+                                        class="py-1.5 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-cyan-300 hover:border-cyan-400/50 font-bold transition-all cursor-pointer">
+                                        Đo giao thoa chuẩn 86Kr
+                                    </button>
+                                    <button type="button" id="btnModeKrf2Synth"
+                                        class="py-1.5 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-violet-300 hover:border-violet-400/50 font-bold transition-all cursor-pointer">
+                                        Tổng hợp KrF2 nhiệt / quang hóa
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Chỉ số đầu ra trực tiếp Chế độ 2 -->
+                            <div id="krMode2MetricBox" class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-mono space-y-1">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Thông số hoạt động:</span>
+                                    <span id="krMode2PrimaryMetric" class="text-emerald-300 font-bold">Hấp phụ ~88% (120 K)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Độ phân giải / Độ ổn định:</span>
+                                    <span id="krMode2SecondaryMetric" class="text-cyan-300 font-bold">Δλ chuẩn ⁸⁶Kr: 0,58 pm</span>
+                                </div>
+                                <div id="krMode2DescText" class="text-[11px] text-slate-300 font-sans pt-1 border-t border-slate-800/70">
+                                    Nhiệt độ thấp (gần 77–120 K) tăng cường hấp phụ vật lý Kr trên zeolit/than hoạt tính và làm mảnh vạch chuẩn ⁸⁶Kr (605,78 nm); KrF₂ hình thành ở nhiệt độ thấp và phân hủy khi gia nhiệt.
+                                </div>
+                            </div>
+
+                            <!-- Bảng so sánh Nhóm 18: He, Ne, Ar, Kr, Xe, Rn -->
+                            <div class="overflow-x-auto rounded-xl border border-slate-800">
+                                <table class="w-full text-left font-mono text-[10.5px]">
+                                    <thead class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                                        <tr>
+                                            <th class="py-1.5 px-1.5">Khí hiếm</th>
+                                            <th class="py-1.5 px-1.5">t_sôi (°C)</th>
+                                            <th class="py-1.5 px-1.5">I₁ (kJ/mol)</th>
+                                            <th class="py-1.5 px-1.5">Khí quyển</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/80 bg-slate-950/90 text-slate-300">
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 font-bold text-cyan-300">He (2)</td>
+                                            <td class="py-1.5 px-1.5 text-slate-300">−268,93</td>
+                                            <td class="py-1.5 px-1.5">2372,3</td>
+                                            <td class="py-1.5 px-1.5">5,24 ppm</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 font-bold text-amber-300">Ne (10)</td>
+                                            <td class="py-1.5 px-1.5 text-slate-300">−246,05</td>
+                                            <td class="py-1.5 px-1.5">2080,7</td>
+                                            <td class="py-1.5 px-1.5">18,18 ppm</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 font-bold text-indigo-300">Ar (18)</td>
+                                            <td class="py-1.5 px-1.5 text-slate-300">−185,85</td>
+                                            <td class="py-1.5 px-1.5">1520,6</td>
+                                            <td class="py-1.5 px-1.5">9340 ppm</td>
+                                        </tr>
+                                        <tr class="bg-cyan-950/55">
+                                            <td class="py-1.5 px-1.5 font-extrabold text-emerald-300">Kr (36)</td>
+                                            <td class="py-1.5 px-1.5 text-cyan-300 font-bold">−153,42</td>
+                                            <td class="py-1.5 px-1.5 text-emerald-200 font-bold">1350,8</td>
+                                            <td class="py-1.5 px-1.5 text-violet-300 font-bold">1,14 ppm</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 font-bold text-violet-300">Xe (54)</td>
+                                            <td class="py-1.5 px-1.5 text-slate-300">−108,10</td>
+                                            <td class="py-1.5 px-1.5">1170,4</td>
+                                            <td class="py-1.5 px-1.5">0,087 ppm</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 font-bold text-rose-300">Rn (86)</td>
+                                            <td class="py-1.5 px-1.5 text-slate-300">−61,70</td>
+                                            <td class="py-1.5 px-1.5">1037,0</td>
+                                            <td class="py-1.5 px-1.5 text-slate-400">Vết phóng xạ</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Ghi chú tóm tắt chế độ -->
+                        <div id="kr36LabNoteCard" class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-cyan-300">Phóng điện &amp; chưng cất phân đoạn:</strong> Dòng điện phóng điện (5–50 mA) kích thích electron va chạm tạo các vạch phát xạ sáng rõ, trong khi chưng cất phân đoạn tách Krypton từ không khí lỏng dựa trên chênh lệch nhiệt độ sôi.
+                        </div>
+                    </div>
+
+                    <!-- Cột Canvas buồng thí nghiệm tương tác với hạt phát sáng và vạch phát xạ -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="relative flex-1 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[410px] sm:min-h-[460px]" id="kr36-lab-wrapper">
+                            <canvas id="kr36LabCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 text-[11px] font-mono">
+                                <span id="kr36LabLeftTag" class="text-cyan-300">CHẾ ĐỘ 1: PHÓNG ĐIỆN &amp; CHƯNG CẤT PHÂN ĐOẠN</span>
+                                <span id="kr36LabRightTag" class="text-emerald-300">Kr - 36 • [Ar] 3d¹⁰ 4s² 4p⁶</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ỨNG DỤNG (#applications) & TRẮC NGHIỆM 3 CÂU HỎI (#quiz) -->
+        <section id="applications" class="scroll-mt-20 space-y-16">
+            <div class="space-y-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full kr-badge-grad shadow-kr-cyan"></span>
+                        Ứng Dụng Khoa Học &amp; Công Nghiệp Của Krypton (Kr — 36)
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Bốn lĩnh vực ứng dụng tiêu biểu khai thác đặc tính quang phổ, độ trơ và đồng vị của Krypton.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Thẻ 1: Laser Excimer KrF (248 nm) & quang khắc -->
+                    <div class="group rounded-2xl glass-card border border-slate-800/80 hover:border-cyan-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-300 mb-5">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Laser Excimer KrF (248 nm) &amp; quang khắc</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Phân tử kích thích <span class="font-mono text-cyan-300">KrF*</span> tạo chùm tia tử ngoại sâu bước sóng <strong class="text-white">248 nm</strong> năng lượng cao, dùng trong quang khắc vi mạch bán dẫn, gia công vi cấu trúc chính xác và nghiên cứu quang hóa.
+                        </p>
+                    </div>
+
+                    <!-- Thẻ 2: Chiếu sáng đặc biệt & Nhíp quang học -->
+                    <div class="group rounded-2xl glass-card border border-slate-800/80 hover:border-emerald-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-300 mb-5">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Chiếu sáng đặc biệt &amp; Nhíp quang học</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Đèn phóng điện và đèn flash nạp Krypton cho ánh sáng rực rỡ, ổn định phục vụ nhiếp ảnh tốc độ cao và chiếu sáng đặc biệt; chùm ánh sáng điều biến và quang phổ sắc nét hỗ trợ bẫy/điều khiển hạt vi mô và quang học chính xác.
+                        </p>
+                    </div>
+
+                    <!-- Thẻ 3: Chuẩn đo lường 86Kr & Vật lý hạt nhân/địa hóa đồng vị -->
+                    <div class="group rounded-2xl glass-card border border-slate-800/80 hover:border-violet-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-400/35 flex items-center justify-center text-violet-300 mb-5">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Chuẩn đo lường ⁸⁶Kr &amp; Địa hóa đồng vị</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Vạch <span class="font-mono text-amber-300">605,78 nm</span> của <span class="font-mono text-cyan-300">⁸⁶Kr</span> từng chuẩn hóa mét giai đoạn 1960–1983 và làm mốc tham chiếu giao thoa kế; các đồng vị <span class="font-mono text-violet-300">⁸¹Kr</span> và <span class="font-mono text-emerald-300">⁸⁵Kr</span> giúp định tuổi nước ngầm cổ và theo dõi khí quyển/hạt nhân.
+                        </p>
+                    </div>
+
+                    <!-- Thẻ 4: Hóa học khí hiếm KrF2 & Điều kiện khắc nghiệt -->
+                    <div class="group rounded-2xl glass-card border border-slate-800/80 hover:border-indigo-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/35 flex items-center justify-center text-indigo-300 mb-5">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Hóa học khí hiếm KrF₂ &amp; Điều kiện khắc nghiệt</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Krypton điflorua (<span class="font-mono text-violet-300">KrF₂</span>) là chất flo hóa và oxi hóa cực mạnh ở nhiệt độ thấp; đồng thời Krypton chịu được môi trường bức xạ và nhiệt độ khắc nghiệt trong các thí nghiệm vật liệu và không gian.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. TRẮC NGHIỆM 3 CÂU HỎI TƯƠNG TÁC (#quiz) -->
+            <div id="quiz" class="rounded-3xl glass-card border border-slate-800/80 p-6 sm:p-8 scroll-mt-20">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-cyan-300 uppercase tracking-wider">Ôn tập nhanh kiến thức Krypton (Kr — 36)</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Trắc Nghiệm 3 Câu Hỏi Về Krypton (Kr — 36)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm">
+                            Điểm: <span id="kr36QuizScore" class="text-emerald-300 font-bold">0 / 3</span>
+                        </div>
+                        <button type="button" id="resetKr36QuizBtn"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+                            Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="kr36QuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+                    <!-- Câu hỏi được render tự động bằng JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CHÂN TRANG -->
+    <footer class="relative z-10 border-t border-slate-800/90 bg-slate-950 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full kr-badge-grad animate-pulse"></span>
+                <span>Krypton (Kr — 36) • Chu kỳ 4, Nhóm 18 • 83,798 u</span>
+            </div>
+            <div class="text-slate-500 text-center sm:text-right">
+                Ramsay &amp; Travers (1898) • Chuẩn mét ⁸⁶Kr (1960–1983) • Laser KrF (248 nm)
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // =========================================================================
+            // 1. THẺ TUẦN HOÀN HAI CHẾ ĐỘ Kr - 36
+            // =========================================================================
+            const kr36PeriodicTile = document.getElementById('kr36PeriodicTile');
+            const toggleKr36TileBtn = document.getElementById('toggleKr36TileBtn');
+            const tileZ36 = document.getElementById('tileZ36');
+            const tileBadge36 = document.getElementById('tileBadge36');
+            const tileSymbol36 = document.getElementById('tileSymbol36');
+            const tileSub36 = document.getElementById('tileSub36');
+            const tileKey1Label = document.getElementById('tileKey1Label');
+            const tileKey1Val = document.getElementById('tileKey1Val');
+            const tileKey2Label = document.getElementById('tileKey2Label');
+            const tileKey2Val = document.getElementById('tileKey2Val');
+            const tileSummary36 = document.getElementById('tileSummary36');
+            let isKrNobleLaserMode = true;
+
+            function toggleKr36TileMode() {
+                isKrNobleLaserMode = !isKrNobleLaserMode;
+                if (isKrNobleLaserMode) {
+                    kr36PeriodicTile.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card-xl border-2 border-cyan-400/65 shadow-kr-cyan transition-all duration-500 hover:scale-[1.02]';
+                    tileZ36.className = 'font-mono text-4xl font-extrabold text-cyan-300 transition-colors';
+                    tileBadge36.className = 'inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 font-mono text-[10px] border border-cyan-400/40 transition-all';
+                    tileBadge36.textContent = 'Khí hiếm Nhóm 18 & Laser KrF';
+                    tileSymbol36.className = 'text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-cyan-200 to-emerald-300 drop-shadow-[0_0_20px_rgba(6,182,212,0.65)] transition-all duration-500';
+                    tileSub36.className = 'text-xs font-mono text-cyan-300 mt-1';
+                    tileSub36.textContent = '[Ar] 3d¹⁰ 4s² 4p⁶ • Laser excimer KrF 248 nm';
+                    tileKey1Label.textContent = 'Năng lượng ion hóa I₁:';
+                    tileKey1Val.textContent = '1350,8 kJ/mol';
+                    tileKey2Label.textContent = 'Họ Nhóm 18:';
+                    tileKey2Val.textContent = 'He–Ne–Ar–Kr–Xe–Rn';
+                    tileSummary36.textContent = 'Lớp vỏ hóa trị 4s² 4p⁶ bão hòa 8 electron; kết hợp với flo trong laser excimer KrF phát bức xạ UV sâu 248 nm.';
+                } else {
+                    kr36PeriodicTile.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card-xl border-2 border-violet-400/65 shadow-kr-violet transition-all duration-500 hover:scale-[1.02]';
+                    tileZ36.className = 'font-mono text-4xl font-extrabold text-violet-300 transition-colors';
+                    tileBadge36.className = 'inline-block px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 font-mono text-[10px] border border-violet-400/40 transition-all';
+                    tileBadge36.textContent = 'Đồng vị ⁸⁴Kr ~57,0% & Chuẩn mét ⁸⁶Kr';
+                    tileSymbol36.className = 'text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-emerald-200 to-violet-300 drop-shadow-[0_0_20px_rgba(139,92,246,0.65)] transition-all duration-500';
+                    tileSub36.className = 'text-xs font-mono text-emerald-300 mt-1';
+                    tileSub36.textContent = '⁸⁴Kr (~57,0%) • ⁸⁶Kr (605,78 nm • 1960–1983)';
+                    tileKey1Label.textContent = 'Đồng vị dồi dào nhất:';
+                    tileKey1Val.textContent = '⁸⁴Kr (~57,0% • 36p+48n)';
+                    tileKey2Label.textContent = 'Chuẩn mét 1960–1983:';
+                    tileKey2Val.textContent = '1 650 763,73 λ (⁸⁶Kr)';
+                    tileSummary36.textContent = 'Đồng vị ⁸⁴Kr chiếm khoảng 57,0% tự nhiên; vạch đỏ–cam 605,78 nm của ⁸⁶Kr từng định nghĩa chuẩn mét quốc tế (1960–1983).';
+                }
+            }
+
+            toggleKr36TileBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleKr36TileMode();
+            });
+            kr36PeriodicTile.addEventListener('click', toggleKr36TileMode);
+            kr36PeriodicTile.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleKr36TileMode();
+                }
+            });
+
+
+            // =========================================================================
+            // 2. MÔ HÌNH NGUYÊN TỬ & LỚP VỎ ⁸⁴Kr TƯƠNG TÁC (2D/3D CANVAS)
+            // Hạt nhân: 36 proton + 48 neutron = 84 nucleon; 4 lớp: K=2, L=8, M=18, N=8
+            // =========================================================================
+            const atomCanvas = document.getElementById('kr36AtomCanvas');
+            const aCtx = atomCanvas.getContext('2d');
+            const atomWrapper = document.getElementById('kr36-atom-wrapper');
+
+            const kr36PhotoPulseBtn = document.getElementById('kr36PhotoPulseBtn');
+            const kr36PlayPauseBtn = document.getElementById('kr36PlayPauseBtn');
+            const kr36SpeedSlider = document.getElementById('kr36SpeedSlider');
+            const kr36SpeedValue = document.getElementById('kr36SpeedValue');
+            const toggleKr36OrbitsBtn = document.getElementById('toggleKr36OrbitsBtn');
+            const toggleKr36OrbitsKnob = document.getElementById('toggleKr36OrbitsKnob');
+            const toggleKr363DBtn = document.getElementById('toggleKr363DBtn');
+            const toggleKr36ValenceBtn = document.getElementById('toggleKr36ValenceBtn');
+            const kr36PulseHud = document.getElementById('kr36PulseHud');
+            const kr36ShellDetail = document.getElementById('kr36ShellDetail');
+
+            let kr36AtomPlaying = true;
+            let kr36Speed = 1.0;
+            let showKr36Orbits = true;
+            let kr36Is3D = true;
+            let krValenceEmphasis = true;
+            let lastKr36AtomTs = 0;
+            let kr36SimTime = 0;
+            let activeKrShell = 'N';
+            let photoExciteTimer = 0;
+
+            const kr36Shells = [
+                { name: 'K', count: 2,  radiusRatio: 0.23, speed: 2.50, tiltY: 0.44, angle: 0.24 },
+                { name: 'L', count: 8,  radiusRatio: 0.43, speed: 1.95, tiltY: 0.44, angle: -0.28 },
+                { name: 'M', count: 18, radiusRatio: 0.66, speed: 1.45, tiltY: 0.44, angle: 0.30 },
+                { name: 'N', count: 8,  radiusRatio: 0.89, speed: 1.05, tiltY: 0.44, angle: -0.18 }
+            ];
+
+            const krShellInfoMap = {
+                K: '<strong class="text-cyan-300 font-mono">Lớp K (n=1 • 2 e⁻ — 1s²):</strong> Lớp trong cùng sát hạt nhân ⁸⁴Kr (36 proton + 48 neutron), chịu lực hút tĩnh điện mạnh nhất.',
+                L: '<strong class="text-indigo-300 font-mono">Lớp L (n=2 • 8 e⁻ — 2s² 2p⁶):</strong> Lớp bão hòa 8 electron cấu hình lõi bền vững, tham gia chắn điện tích hạt nhân.',
+                M: '<strong class="text-violet-300 font-mono">Lớp M (n=3 • 18 e⁻ — 3s² 3p⁶ 3d¹⁰):</strong> Lớp trung gian đầy đủ 18 electron với phân lớp <span class="font-mono text-cyan-300">3d¹⁰</span> đặc trưng Chu kỳ 4.',
+                N: '<strong class="text-emerald-300 font-mono">Lớp N (n=4 — Hóa trị • 8 e⁻ — 4s² 4p⁶):</strong> Lớp vỏ ngoài cùng bão hòa 8 electron tạo sự bền vững hóa học đặc trưng của khí hiếm; hạt nhân <span class="font-mono text-cyan-300">⁸⁴Kr</span> có 36 proton và 48 neutron, khi kích thích phóng điện phát xạ mạnh ở <span class="font-mono text-emerald-300">557,0 nm</span> và <span class="font-mono text-amber-300">587,1 nm</span>.'
+            };
+
+            function syncKrShellButtons() {
+                document.querySelectorAll('.kr-shell-item').forEach(btn => {
+                    const shellKey = btn.getAttribute('data-kr-shell');
+                    const isSelected = shellKey === activeKrShell;
+                    if (shellKey === 'N') {
+                        btn.className = isSelected
+                            ? 'kr-shell-item p-2 rounded-xl bg-emerald-950/90 border-2 border-emerald-400 transition-all cursor-pointer'
+                            : 'kr-shell-item p-2 rounded-xl bg-emerald-950/60 border border-emerald-400/45 hover:border-emerald-300 transition-all cursor-pointer';
+                    } else if (shellKey === 'M') {
+                        btn.className = isSelected
+                            ? 'kr-shell-item p-2 rounded-xl bg-indigo-950/90 border-2 border-indigo-400 transition-all cursor-pointer'
+                            : 'kr-shell-item p-2 rounded-xl bg-indigo-950/60 border border-indigo-400/45 hover:border-indigo-300 transition-all cursor-pointer';
+                    } else {
+                        btn.className = isSelected
+                            ? 'kr-shell-item p-2 rounded-xl bg-slate-800 border-2 border-cyan-400 transition-all cursor-pointer'
+                            : 'kr-shell-item p-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-400/60 transition-all cursor-pointer';
+                    }
+                });
+            }
+
+            document.querySelectorAll('.kr-shell-item').forEach(btn => {
+                const shellKey = btn.getAttribute('data-kr-shell');
+                btn.addEventListener('click', () => {
+                    activeKrShell = shellKey;
+                    syncKrShellButtons();
+                    if (krShellInfoMap[shellKey]) {
+                        kr36ShellDetail.innerHTML = krShellInfoMap[shellKey];
+                    }
+                });
+            });
+
+            // Tạo cụm 84 nucleon của 84Kr: 36 proton + 48 neutron
+            const kr36Nucleons = [];
+            const totalKr36Nucleons = 84;
+            for (let i = 0; i < totalKr36Nucleons; i++) {
+                const phi = Math.acos(1 - 2 * (i + 0.5) / totalKr36Nucleons);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const rLayer = Math.cbrt((i + 1) / totalKr36Nucleons);
+                kr36Nucleons.push({
+                    x: Math.sin(phi) * Math.cos(theta) * rLayer,
+                    y: Math.sin(phi) * Math.sin(theta) * rLayer,
+                    z: Math.cos(phi) * rLayer,
+                    isProton: i < 36,
+                    phase: i * 0.73
+                });
+            }
+            for (let i = kr36Nucleons.length - 1; i > 0; i--) {
+                const j = (i * 36 + 19) % (i + 1);
+                const tmp = kr36Nucleons[i].isProton;
+                kr36Nucleons[i].isProton = kr36Nucleons[j].isProton;
+                kr36Nucleons[j].isProton = tmp;
+            }
+
+            const incidentPhotons = [];
+            const emittedWaves = [];
+
+            function triggerKrDischargePulse() {
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+
+                photoExciteTimer = 1.0;
+
+                for (let p = 0; p < 5; p++) {
+                    const offset = (p - 2) * 18;
+                    incidentPhotons.push({
+                        x: cx - width * 0.42,
+                        y: cy - height * 0.28 + offset,
+                        vx: 290,
+                        vy: 190,
+                        phase: p * 0.8,
+                        life: 1.0
+                    });
+                }
+
+                for (let g = 0; g < 12; g++) {
+                    const ang = (g / 12) * Math.PI * 2 + 0.2;
+                    emittedWaves.push({
+                        x: cx + Math.cos(ang) * 42,
+                        y: cy + Math.sin(ang) * 42,
+                        vx: Math.cos(ang) * 210,
+                        vy: Math.sin(ang) * 210,
+                        angle: ang,
+                        phase: g * 0.6,
+                        isAmber: g % 2 === 1,
+                        life: 1.0
+                    });
+                }
+
+                kr36PulseHud.textContent = 'XUNG PHÓNG ĐIỆN Kr I • PHÁT XẠ 557,0 nm (LỤC) & 587,1 nm (VÀNG LỤC)';
+            }
+
+            kr36PhotoPulseBtn.addEventListener('click', triggerKrDischargePulse);
+
+            function resizeKr36AtomCanvas() {
+                const rect = atomWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                atomCanvas.width = rect.width * dpr;
+                atomCanvas.height = rect.height * dpr;
+                aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeKr36AtomCanvas);
+            resizeKr36AtomCanvas();
+
+            kr36PlayPauseBtn.addEventListener('click', () => {
+                kr36AtomPlaying = !kr36AtomPlaying;
+                kr36PlayPauseBtn.textContent = kr36AtomPlaying ? 'Tạm dừng' : 'Tiếp tục';
+            });
+
+            kr36SpeedSlider.addEventListener('input', (e) => {
+                kr36Speed = parseFloat(e.target.value);
+                kr36SpeedValue.textContent = kr36Speed.toFixed(1) + 'x';
+            });
+
+            toggleKr36OrbitsBtn.addEventListener('click', () => {
+                showKr36Orbits = !showKr36Orbits;
+                toggleKr36OrbitsBtn.setAttribute('aria-pressed', showKr36Orbits);
+                toggleKr36OrbitsBtn.classList.toggle('bg-cyan-500', showKr36Orbits);
+                toggleKr36OrbitsBtn.classList.toggle('bg-slate-700', !showKr36Orbits);
+                toggleKr36OrbitsKnob.classList.toggle('translate-x-5', showKr36Orbits);
+                toggleKr36OrbitsKnob.classList.toggle('translate-x-0', !showKr36Orbits);
+            });
+
+            toggleKr363DBtn.addEventListener('click', () => {
+                kr36Is3D = !kr36Is3D;
+                toggleKr363DBtn.textContent = kr36Is3D ? '2D / 3D: 3D' : '2D / 3D: 2D';
+            });
+
+            toggleKr36ValenceBtn.addEventListener('click', () => {
+                krValenceEmphasis = !krValenceEmphasis;
+                toggleKr36ValenceBtn.textContent = krValenceEmphasis ? '4s²4p⁶: Bật' : '4s²4p⁶: Tắt';
+            });
+
+            function renderKr36Atom(timestamp) {
+                if (!lastKr36AtomTs) lastKr36AtomTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastKr36AtomTs) / 1000);
+                lastKr36AtomTs = timestamp;
+                if (kr36AtomPlaying) {
+                    kr36SimTime += dt * kr36Speed;
+                }
+                if (photoExciteTimer > 0) {
+                    photoExciteTimer = Math.max(0, photoExciteTimer - dt * 1.15);
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.45;
+
+                aCtx.clearRect(0, 0, width, height);
+
+                const aura = aCtx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 0.96);
+                aura.addColorStop(0, `rgba(6, 182, 212, ${0.18 + photoExciteTimer * 0.25})`);
+                aura.addColorStop(0.55, `rgba(139, 92, 246, ${0.11 + photoExciteTimer * 0.22})`);
+                aura.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                aCtx.fillStyle = aura;
+                aCtx.fillRect(0, 0, width, height);
+
+                if (photoExciteTimer > 0) {
+                    const shockR = (1 - photoExciteTimer) * maxR * 0.96;
+                    aCtx.beginPath();
+                    aCtx.arc(cx, cy, shockR, 0, Math.PI * 2);
+                    aCtx.strokeStyle = `rgba(16, 185, 129, ${photoExciteTimer * 0.85})`;
+                    aCtx.lineWidth = 2.6;
+                    aCtx.stroke();
+                }
+
+                for (let i = incidentPhotons.length - 1; i >= 0; i--) {
+                    const p = incidentPhotons[i];
+                    if (kr36AtomPlaying) {
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        p.life -= dt * 1.25;
+                        p.phase += dt * 34;
+                    }
+                    if (p.life <= 0) {
+                        incidentPhotons.splice(i, 1);
+                        continue;
+                    }
+                    aCtx.save();
+                    aCtx.translate(p.x, p.y);
+                    aCtx.rotate(Math.atan2(p.vy, p.vx));
+                    aCtx.beginPath();
+                    for (let wx = -16; wx <= 16; wx += 2) {
+                        const wy = Math.sin(wx * 0.6 - p.phase) * 4.2;
+                        if (wx === -16) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = `rgba(167, 139, 250, ${p.life})`;
+                    aCtx.lineWidth = 2.2;
+                    aCtx.shadowBlur = 12;
+                    aCtx.shadowColor = '#8b5cf6';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                for (let i = emittedWaves.length - 1; i >= 0; i--) {
+                    const w = emittedWaves[i];
+                    if (kr36AtomPlaying) {
+                        w.x += w.vx * dt;
+                        w.y += w.vy * dt;
+                        w.life -= dt * 0.9;
+                        w.phase += dt * 28;
+                    }
+                    if (w.life <= 0) {
+                        emittedWaves.splice(i, 1);
+                        continue;
+                    }
+                    aCtx.save();
+                    aCtx.translate(w.x, w.y);
+                    aCtx.rotate(w.angle);
+                    aCtx.beginPath();
+                    for (let wx = -13; wx <= 13; wx += 2) {
+                        const wy = Math.sin(wx * 0.55 - w.phase) * 3.5;
+                        if (wx === -13) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = w.isAmber
+                        ? `rgba(251, 191, 36, ${w.life})`
+                        : `rgba(52, 211, 153, ${w.life})`;
+                    aCtx.lineWidth = 2;
+                    aCtx.shadowBlur = 10;
+                    aCtx.shadowColor = w.isAmber ? '#f59e0b' : '#10b981';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                const drawList = [];
+
+                kr36Shells.forEach((shell, sIdx) => {
+                    const exciteBoost = (sIdx === 3 && photoExciteTimer > 0) ? (1 + photoExciteTimer * 0.08) : 1;
+                    const r = maxR * shell.radiusRatio * exciteBoost;
+                    const tiltY = kr36Is3D ? shell.tiltY : 1.0;
+                    const rot = kr36Is3D ? shell.angle : 0;
+                    const isSelectedShell = shell.name === activeKrShell;
+
+                    if (showKr36Orbits) {
+                        aCtx.save();
+                        aCtx.translate(cx, cy);
+                        aCtx.rotate(rot);
+                        aCtx.scale(1, tiltY);
+                        aCtx.beginPath();
+                        aCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        if (isSelectedShell) {
+                            aCtx.strokeStyle = 'rgba(16, 185, 129, 0.9)';
+                            aCtx.lineWidth = 2.4;
+                        } else if (sIdx === 3) {
+                            aCtx.strokeStyle = krValenceEmphasis ? 'rgba(6, 182, 212, 0.62)' : 'rgba(148, 163, 184, 0.25)';
+                            aCtx.lineWidth = krValenceEmphasis ? 1.7 : 1.1;
+                        } else if (sIdx === 2) {
+                            aCtx.strokeStyle = 'rgba(139, 92, 246, 0.42)';
+                            aCtx.lineWidth = 1.4;
+                        } else {
+                            aCtx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+                            aCtx.lineWidth = 1.1;
+                        }
+                        aCtx.stroke();
+                        aCtx.restore();
+                    }
+
+                    const dir = sIdx % 2 === 0 ? 1 : -1;
+                    for (let e = 0; e < shell.count; e++) {
+                        const baseAngle = (e / shell.count) * Math.PI * 2;
+                        const theta = baseAngle + kr36SimTime * shell.speed * dir;
+
+                        const lx = Math.cos(theta) * r;
+                        const ly = Math.sin(theta) * r * tiltY;
+                        const rx = lx * Math.cos(rot) - ly * Math.sin(rot);
+                        const ry = lx * Math.sin(rot) + ly * Math.cos(rot);
+                        const zDepth = kr36Is3D ? Math.sin(theta) * r : 4;
+
+                        const isN4p = sIdx === 3 && e < 6;
+                        const isN4s = sIdx === 3 && e >= 6;
+                        const isM3d = sIdx === 2 && e >= 8;
+
+                        drawList.push({
+                            type: 'electron',
+                            x: cx + rx,
+                            y: cy + ry,
+                            z: zDepth,
+                            isN4p,
+                            isN4s,
+                            isM3d,
+                            isSelectedShell
+                        });
+                    }
+                });
+
+                const vibAmp = kr36AtomPlaying ? 1.1 : 0;
+                const nVibX = Math.sin(timestamp * 0.025) * vibAmp;
+                const nVibY = Math.cos(timestamp * 0.029) * vibAmp;
+                drawList.push({
+                    type: 'nucleus',
+                    x: cx + nVibX,
+                    y: cy + nVibY,
+                    z: 0,
+                    radius: Math.max(15, maxR * 0.095)
+                });
+
+                drawList.sort((a, b) => a.z - b.z);
+
+                drawList.forEach(item => {
+                    if (item.type === 'nucleus') {
+                        const nGlow = aCtx.createRadialGradient(item.x, item.y, 2, item.x, item.y, item.radius * 2.3);
+                        nGlow.addColorStop(0, 'rgba(6, 182, 212, 0.55)');
+                        nGlow.addColorStop(0.55, 'rgba(139, 92, 246, 0.25)');
+                        nGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                        aCtx.fillStyle = nGlow;
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, item.radius * 2.3, 0, Math.PI * 2);
+                        aCtx.fill();
+
+                        const rotNuc = kr36SimTime * 0.6;
+                        const sortedNuc = kr36Nucleons.map(n => {
+                            const nx = n.x * Math.cos(rotNuc) - n.z * Math.sin(rotNuc);
+                            const nz = n.x * Math.sin(rotNuc) + n.z * Math.cos(rotNuc);
+                            return { ...n, rx: nx, rz: nz };
+                        }).sort((a, b) => a.rz - b.rz);
+
+                        sortedNuc.forEach(n => {
+                            const jx = Math.sin(timestamp * 0.021 + n.phase) * (vibAmp * 0.45);
+                            const jy = Math.cos(timestamp * 0.024 + n.phase) * (vibAmp * 0.45);
+                            const px = item.x + n.rx * item.radius + jx;
+                            const py = item.y + n.y * item.radius + jy;
+                            const pSize = Math.max(2.3, item.radius * 0.22);
+
+                            aCtx.beginPath();
+                            aCtx.arc(px, py, pSize, 0, Math.PI * 2);
+                            if (n.isProton) {
+                                aCtx.fillStyle = n.rz > 0 ? '#22d3ee' : '#0284c7';
+                            } else {
+                                aCtx.fillStyle = n.rz > 0 ? '#e2e8f0' : '#64748b';
+                            }
+                            aCtx.fill();
+                        });
+                    } else {
+                        const scale = kr36Is3D ? (1 + (item.z / maxR) * 0.22) : 1;
+                        const valActive = krValenceEmphasis && (item.isN4p || item.isN4s);
+                        const highlight = valActive || item.isM3d || item.isSelectedShell;
+                        const eRad = Math.max(2.4, (valActive ? 5.2 : (highlight ? 3.8 : 2.9)) * scale);
+
+                        if (item.isN4p && krValenceEmphasis) {
+                            aCtx.shadowBlur = 18;
+                            aCtx.shadowColor = '#10b981';
+                            aCtx.fillStyle = '#a7f3d0';
+                        } else if (item.isN4s && krValenceEmphasis) {
+                            aCtx.shadowBlur = 16;
+                            aCtx.shadowColor = '#8b5cf6';
+                            aCtx.fillStyle = '#ddd6fe';
+                        } else if (item.isM3d) {
+                            aCtx.shadowBlur = 11;
+                            aCtx.shadowColor = '#6366f1';
+                            aCtx.fillStyle = '#c7d2fe';
+                        } else if (item.isSelectedShell) {
+                            aCtx.shadowBlur = 9;
+                            aCtx.shadowColor = '#06b6d4';
+                            aCtx.fillStyle = '#a5f3fc';
+                        } else {
+                            aCtx.shadowBlur = 5;
+                            aCtx.shadowColor = '#cbd5e1';
+                            aCtx.fillStyle = '#e2e8f0';
+                        }
+
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, eRad, 0, Math.PI * 2);
+                        aCtx.fill();
+                        aCtx.shadowBlur = 0;
+                    }
+                });
+
+                requestAnimationFrame(renderKr36Atom);
+            }
+            requestAnimationFrame(renderKr36Atom);
+
+
+            // =========================================================================
+            // 3. BIỂU ĐỒ QUANG PHỔ 4 TAB CÓ CROSSHAIR TƯƠNG TÁC
+            // ('Quang phổ vạch Kr I', 'Phổ đồng vị & 86Kr', 'Laser Excimer KrF (248 nm)', 'Hợp chất KrF2 & Độ phân cực')
+            // =========================================================================
+            const btnKrTabSpec = document.getElementById('btnKrTabSpec');
+            const btnKrTabIso = document.getElementById('btnKrTabIso');
+            const btnKrTabLaser = document.getElementById('btnKrTabLaser');
+            const btnKrTabKrf2 = document.getElementById('btnKrTabKrf2');
+
+            const krStateSwatch = document.getElementById('krStateSwatch');
+            const krStateBadge = document.getElementById('krStateBadge');
+            const krStateTitle = document.getElementById('krStateTitle');
+            const krStateDesc = document.getElementById('krStateDesc');
+            const krStateHighlight = document.getElementById('krStateHighlight');
+            const krStateNote = document.getElementById('krStateNote');
+            const krChartHeaderTitle = document.getElementById('krChartHeaderTitle');
+            const krSpecHoverReadout = document.getElementById('krSpecHoverReadout');
+            const krSpecModeTag = document.getElementById('krSpecModeTag');
+            const krCurveLegend = document.getElementById('krCurveLegend');
+            const krAxisLegend = document.getElementById('krAxisLegend');
+            const krSpecCanvas = document.getElementById('krSpectrumCanvas');
+            const sCtx = krSpecCanvas.getContext('2d');
+
+            let activeKrTab = 'spec'; // 'spec' | 'iso' | 'laser' | 'krf2'
+            let krHoverRatio = 0.36;
+
+            function selectKrTab(mode) {
+                activeKrTab = mode;
+
+                btnKrTabSpec.className = mode === 'spec'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer';
+
+                btnKrTabIso.className = mode === 'iso'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-emerald-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-emerald-300 hover:text-white transition-all cursor-pointer';
+
+                btnKrTabLaser.className = mode === 'laser'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-violet-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-violet-300 hover:text-white transition-all cursor-pointer';
+
+                btnKrTabKrf2.className = mode === 'krf2'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-indigo-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer';
+
+                if (mode === 'spec') {
+                    krStateSwatch.className = 'w-6 h-6 rounded-full bg-cyan-400 shadow-[0_0_16px_rgba(6,182,212,0.85)] flex-shrink-0 transition-all';
+                    krStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold';
+                    krStateBadge.textContent = 'Quang phổ vạch Kr I • 427 – 811 nm';
+                    krStateTitle.textContent = 'Các Vạch Phát Xạ Đặc Trưng Của Nguyên Tử Krypton Trung Hòa (Kr I)';
+                    krStateDesc.innerHTML = 'Trong phóng điện khí hiếm, <strong class="text-cyan-300">Kr I</strong> tạo nên các vạch nổi bật ở <span class="font-mono text-violet-300">427,4 nm</span>, <strong class="text-emerald-300">557,0 nm</strong> (lục), <strong class="text-amber-300">587,1 nm</strong> (vàng lục), <span class="font-mono text-cyan-300">605,78 nm</span> (⁸⁶Kr) và cận hồng ngoại <span class="font-mono text-indigo-300">760,2 nm</span>, <span class="font-mono text-rose-300">810,4 nm</span>.';
+                    krStateHighlight.textContent = '557,0 nm (Lục) • 587,1 nm (Vàng lục) • 760,2 & 810,4 nm';
+                    krStateNote.textContent = 'Di chuột qua từng vạch phổ để xem bước sóng và cường độ tương đối.';
+                    krChartHeaderTitle.textContent = 'QUANG PHỔ VẠCH PHÁT XẠ Kr I (400 – 850 nm)';
+                    krSpecModeTag.textContent = 'Kr I • 400–850 nm';
+                    krCurveLegend.textContent = '● Cột phát xạ: Cường độ tương đối (%) của các vạch Kr I';
+                    krCurveLegend.className = 'text-cyan-300 font-bold';
+                    krAxisLegend.textContent = '● Crosshair tương tác trên phổ vạch Kr I';
+                    krHoverRatio = 0.36;
+                } else if (mode === 'iso') {
+                    krStateSwatch.className = 'w-6 h-6 rounded-full bg-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.85)] flex-shrink-0 transition-all';
+                    krStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 font-mono text-xs font-bold';
+                    krStateBadge.textContent = '6 Đồng vị bền • ⁸⁴Kr ~57,0% & Chuẩn ⁸⁶Kr';
+                    krStateTitle.textContent = 'Phân Bố 6 Đồng Vị Bền Tự Nhiên & Vạch Chuẩn 605,78 nm Của ⁸⁶Kr';
+                    krStateDesc.innerHTML = 'Krypton có 6 đồng vị bền: <span class="font-mono text-slate-300">⁷⁸Kr (0,35%)</span>, <span class="font-mono text-cyan-300">⁸⁰Kr (2,28%)</span>, <span class="font-mono text-violet-300">⁸²Kr (11,59%)</span>, <span class="font-mono text-indigo-300">⁸³Kr (11,50%)</span>, <strong class="text-emerald-300">⁸⁴Kr (~57,0%)</strong> và <strong class="text-amber-300">⁸⁶Kr (17,28%)</strong>. Vạch <span class="font-mono text-amber-300">605,78 nm</span> của ⁸⁶Kr từng là chuẩn mét (1960–1983).';
+                    krStateHighlight.textContent = '⁸⁴Kr (~57,0%) • ⁸⁶Kr (17,28% • Chuẩn 1960–1983)';
+                    krStateNote.textContent = 'Đường cong mảnh thể hiện biên dạng vạch chuẩn ⁸⁶Kr ở nhiệt độ thấp (~63 K).';
+                    krChartHeaderTitle.textContent = 'PHỔ ĐỒNG VỊ BỀN (%) & BIÊN DẠNG VẠCH CHUẨN ⁸⁶Kr (605,78 nm)';
+                    krSpecModeTag.textContent = '⁷⁸Kr–⁸⁶Kr • 605,78 nm';
+                    krCurveLegend.textContent = '● Cột: Độ phổ biến đồng vị (%) • Đường: Biên dạng vạch ⁸⁶Kr';
+                    krCurveLegend.className = 'text-emerald-300 font-bold';
+                    krAxisLegend.textContent = '● Crosshair hiển thị đồng vị & biên dạng vạch ⁸⁶Kr';
+                    krHoverRatio = 0.72;
+                } else if (mode === 'laser') {
+                    krStateSwatch.className = 'w-6 h-6 rounded-full bg-violet-400 shadow-[0_0_16px_rgba(139,92,246,0.85)] flex-shrink-0 transition-all';
+                    krStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/40 text-violet-200 font-mono text-xs font-bold';
+                    krStateBadge.textContent = 'Laser Excimer KrF • Đỉnh phát xạ 248 nm';
+                    krStateTitle.textContent = 'Phổ Phát Xạ Laser Excimer KrF Quanh Bước Sóng Tử Ngoại 248 nm';
+                    krStateDesc.innerHTML = 'Trong laser excimer <strong class="text-violet-300">KrF</strong>, trạng thái kích thích liên kết <span class="font-mono text-cyan-300">(KrF)*</span> chuyển về trạng thái cơ bản đẩy nhau <span class="font-mono text-emerald-300">Kr + F</span> giải phóng photon tử ngoại <strong class="text-violet-300">248 nm</strong> (năng lượng ~5,00 eV) với băng thông hẹp dùng cho quang khắc bán dẫn.';
+                    krStateHighlight.textContent = 'λ_laser = 248 nm (UV-C) • Năng lượng photon ≈ 5,00 eV';
+                    krStateNote.textContent = 'Đường nét đứt biểu diễn phổ thu hẹp sau khi khuếch đại qua khoang cộng hưởng laser.';
+                    krChartHeaderTitle.textContent = 'PHỔ PHÁT XẠ LASER EXCIMER KrF (242 – 254 nm, ĐỈNH 248 nm)';
+                    krSpecModeTag.textContent = 'KrF • 248 nm';
+                    krCurveLegend.textContent = '● Đường liền: Huỳnh quang excimer KrF* • Đường đứt: Chùm laser 248 nm';
+                    krCurveLegend.className = 'text-violet-300 font-bold';
+                    krAxisLegend.textContent = '● Trục X: Bước sóng (242–254 nm) • Crosshair bước sóng';
+                    krHoverRatio = 0.50;
+                } else {
+                    krStateSwatch.className = 'w-6 h-6 rounded-full bg-indigo-400 shadow-[0_0_16px_rgba(99,102,241,0.85)] flex-shrink-0 transition-all';
+                    krStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold';
+                    krStateBadge.textContent = 'Hợp chất KrF₂ & Độ phân cực nguyên tử Nhóm 18';
+                    krStateTitle.textContent = 'Độ Bền KrF₂ Theo Nhiệt Độ & Độ Phân Cực Tăng Dần Theo Chu Kỳ';
+                    krStateDesc.innerHTML = 'Tinh thể <strong class="text-indigo-300">KrF₂</strong> (tuyến tính F–Kr–F, dài liên kết Kr–F ~188,9 pm) bền ở nhiệt độ thấp nhưng phân hủy tỏa nhiệt khi ấm lên; độ phân cực nguyên tử (<span class="font-mono text-cyan-300">α ≈ 2,48 × 10⁻²⁴ cm³</span> ở Kr) tăng mạnh từ He → Rn làm tăng tương tác van der Waals và khả năng tạo hợp chất.';
+                    krStateHighlight.textContent = 'KrF₂ (F–Kr–F) • Độ phân cực α(Kr) ≈ 2,48 Å³ • χ = 3,00';
+                    krStateNote.textContent = 'Đường liền: Độ bền KrF₂ theo nhiệt độ (−80 °C đến +40 °C) • Đường đứt: Hoạt tính flo hóa tương đối.';
+                    krChartHeaderTitle.textContent = 'ĐỘ BỀN KrF₂ (−80 °C → +40 °C) & HOẠT TÍNH FLO HÓA';
+                    krSpecModeTag.textContent = 'KrF₂ • −80 → +40 °C';
+                    krCurveLegend.textContent = '● Đường liền: Độ bền KrF₂ (%) • Đường đứt: Hoạt tính oxi hóa/flo hóa (%)';
+                    krCurveLegend.className = 'text-indigo-300 font-bold';
+                    krAxisLegend.textContent = '● Trục X: Nhiệt độ (−80 °C đến +40 °C) • Crosshair nhiệt độ';
+                    krHoverRatio = 0.35;
+                }
+                drawKrSpectrumChart();
+            }
+
+            btnKrTabSpec.addEventListener('click', () => selectKrTab('spec'));
+            btnKrTabIso.addEventListener('click', () => selectKrTab('iso'));
+            btnKrTabLaser.addEventListener('click', () => selectKrTab('laser'));
+            btnKrTabKrf2.addEventListener('click', () => selectKrTab('krf2'));
+
+            const krEmissionLines = [
+                { wl: '427,4 nm', pct: 62,  label: 'Tím 427,4 nm (Kr I)', col: '#8b5cf6' },
+                { wl: '557,0 nm', pct: 100, label: 'Lục 557,0 nm (Kr I)', col: '#10b981' },
+                { wl: '587,1 nm', pct: 86,  label: 'Vàng lục 587,1 nm (Kr I)', col: '#06b6d4' },
+                { wl: '605,78 nm', pct: 74, label: 'Chuẩn ⁸⁶Kr 605,78 nm', col: '#6366f1' },
+                { wl: '760,2 nm', pct: 80,  label: 'Cận IR 760,2 nm (Kr I)', col: '#38bdf8' },
+                { wl: '810,4 nm', pct: 91,  label: 'Cận IR 810,4 nm (Kr I)', col: '#a78bfa' }
+            ];
+
+            const krIsotopesData = [
+                { mass: '⁷⁸Kr', pct: 0.35,  note: '0,35% (Bền)', col: '#6366f1' },
+                { mass: '⁸⁰Kr', pct: 2.28,  note: '2,28% (Bền)', col: '#8b5cf6' },
+                { mass: '⁸²Kr', pct: 11.59, note: '11,59% (Bền)', col: '#06b6d4' },
+                { mass: '⁸³Kr', pct: 11.50, note: '11,50% (Bền)', col: '#38bdf8' },
+                { mass: '⁸⁴Kr', pct: 56.99, note: '~57,0% (Bền chính)', col: '#10b981' },
+                { mass: '⁸⁶Kr', pct: 17.28, note: '17,28% (Chuẩn 605,78 nm)', col: '#a78bfa' }
+            ];
+
+            function drawKrSpectrumChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = krSpecCanvas.getBoundingClientRect();
+                const width = rect.width || krSpecCanvas.parentElement.clientWidth - 32;
+                const height = rect.height || 240;
+                krSpecCanvas.width = width * dpr;
+                krSpecCanvas.height = height * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                sCtx.clearRect(0, 0, width, height);
+
+                const padL = 46;
+                const padR = 16;
+                const padT = 20;
+                const padB = 34;
+                const plotW = Math.max(40, width - padL - padR);
+                const plotH = Math.max(40, height - padT - padB);
+
+                sCtx.font = '9px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'right';
+                const maxYVal = activeKrTab === 'iso' ? 65 : 100;
+                const yTicks = activeKrTab === 'iso' ? [60, 45, 30, 15, 0] : [100, 75, 50, 25, 0];
+
+                yTicks.forEach(pct => {
+                    const y = padT + (1 - pct / maxYVal) * plotH;
+                    sCtx.fillStyle = '#94a3b8';
+                    sCtx.fillText(`${pct}%`, padL - 6, y + 3);
+                    sCtx.beginPath();
+                    sCtx.moveTo(padL, y);
+                    sCtx.lineTo(padL + plotW, y);
+                    sCtx.strokeStyle = 'rgba(71, 85, 105, 0.22)';
+                    sCtx.stroke();
+                });
+
+                if (activeKrTab === 'spec') {
+                    const barGrad = sCtx.createLinearGradient(padL, 0, padL + plotW, 0);
+                    barGrad.addColorStop(0.0, '#6366f1');
+                    barGrad.addColorStop(0.28, '#10b981');
+                    barGrad.addColorStop(0.55, '#06b6d4');
+                    barGrad.addColorStop(1.0, '#8b5cf6');
+                    sCtx.fillStyle = barGrad;
+                    sCtx.globalAlpha = 0.72;
+                    sCtx.fillRect(padL, padT + plotH + 4, plotW, 6);
+                    sCtx.globalAlpha = 1;
+
+                    const count = krEmissionLines.length;
+                    const slotW = plotW / count;
+                    const selIdx = Math.min(count - 1, Math.max(0, Math.floor(krHoverRatio * count)));
+
+                    krEmissionLines.forEach((line, idx) => {
+                        const cx = padL + idx * slotW + slotW * 0.5;
+                        const barH = (line.pct / 100) * plotH;
+                        const topY = padT + plotH - barH;
+                        const isSel = idx === selIdx;
+
+                        sCtx.fillStyle = isSel ? 'rgba(6, 182, 212, 0.14)' : 'transparent';
+                        sCtx.fillRect(padL + idx * slotW + 4, padT, slotW - 8, plotH);
+
+                        sCtx.strokeStyle = line.col;
+                        sCtx.lineWidth = isSel ? 5 : 3;
+                        sCtx.shadowBlur = isSel ? 14 : 6;
+                        sCtx.shadowColor = line.col;
+                        sCtx.beginPath();
+                        sCtx.moveTo(cx, padT + plotH);
+                        sCtx.lineTo(cx, topY);
+                        sCtx.stroke();
+                        sCtx.shadowBlur = 0;
+
+                        sCtx.beginPath();
+                        sCtx.arc(cx, topY, isSel ? 5 : 3.5, 0, Math.PI * 2);
+                        sCtx.fillStyle = '#ffffff';
+                        sCtx.fill();
+
+                        sCtx.font = isSel ? 'bold 9.5px "JetBrains Mono", monospace' : '9px "JetBrains Mono", monospace';
+                        sCtx.textAlign = 'center';
+                        sCtx.fillStyle = isSel ? '#a5f3fc' : '#94a3b8';
+                        sCtx.fillText(line.wl.replace(' nm', ''), cx, padT + plotH + 22);
+                        sCtx.fillStyle = line.col;
+                        sCtx.fillText(`${line.pct}%`, cx, topY - 8);
+                    });
+
+                    const chosen = krEmissionLines[selIdx];
+                    const hx = padL + (selIdx + 0.5) * slotW;
+                    const hy = padT + plotH * (1 - chosen.pct / 100);
+                    sCtx.strokeStyle = 'rgba(248, 250, 252, 0.45)';
+                    sCtx.setLineDash([3, 3]);
+                    sCtx.beginPath();
+                    sCtx.moveTo(hx, padT);
+                    sCtx.lineTo(hx, padT + plotH);
+                    sCtx.moveTo(padL, hy);
+                    sCtx.lineTo(padL + plotW, hy);
+                    sCtx.stroke();
+                    sCtx.setLineDash([]);
+
+                    krSpecHoverReadout.textContent =
+                        `${chosen.label} • Cường độ: ${chosen.pct}%`;
+                } else if (activeKrTab === 'iso') {
+                    const count = krIsotopesData.length;
+                    const slotW = plotW / count;
+                    const selIdx = Math.min(count - 1, Math.max(0, Math.floor(krHoverRatio * count)));
+
+                    krIsotopesData.forEach((iso, idx) => {
+                        const bw = Math.min(38, slotW * 0.56);
+                        const bx = padL + idx * slotW + (slotW - bw) * 0.5;
+                        const barH = Math.max(4, (iso.pct / 65) * plotH);
+                        const by = padT + plotH - barH;
+                        const isSel = idx === selIdx;
+
+                        sCtx.fillStyle = iso.col;
+                        sCtx.globalAlpha = isSel ? 0.95 : 0.65;
+                        sCtx.beginPath();
+                        sCtx.roundRect(bx, by, bw, barH, [6, 6, 0, 0]);
+                        sCtx.fill();
+                        sCtx.globalAlpha = 1;
+
+                        if (isSel) {
+                            sCtx.strokeStyle = '#ffffff';
+                            sCtx.lineWidth = 1.6;
+                            sCtx.stroke();
+                        }
+
+                        sCtx.font = isSel ? 'bold 10px "JetBrains Mono", monospace' : '9.5px "JetBrains Mono", monospace';
+                        sCtx.textAlign = 'center';
+                        sCtx.fillStyle = isSel ? '#6ee7b7' : '#cbd5e1';
+                        sCtx.fillText(iso.mass, bx + bw * 0.5, padT + plotH + 17);
+                        sCtx.fillStyle = '#f8fafc';
+                        sCtx.fillText(`${iso.pct.toFixed(2).replace('.', ',')}%`, bx + bw * 0.5, by - 6);
+                    });
+
+                    // Đường cong biên dạng vạch chuẩn 86Kr chồng lên nền
+                    sCtx.beginPath();
+                    for (let px = 0; px <= plotW; px++) {
+                        const r = px / plotW;
+                        const peak = 58 * Math.exp(-Math.pow((r - 0.83) / 0.08, 2));
+                        const y = padT + plotH * (1 - peak / 65);
+                        if (px === 0) sCtx.moveTo(padL + px, y);
+                        else sCtx.lineTo(padL + px, y);
+                    }
+                    sCtx.strokeStyle = 'rgba(6, 182, 212, 0.75)';
+                    sCtx.lineWidth = 1.8;
+                    sCtx.stroke();
+
+                    const chosen = krIsotopesData[selIdx];
+                    const hx = padL + (selIdx + 0.5) * slotW;
+                    sCtx.strokeStyle = 'rgba(248, 250, 252, 0.45)';
+                    sCtx.setLineDash([3, 3]);
+                    sCtx.beginPath();
+                    sCtx.moveTo(hx, padT);
+                    sCtx.lineTo(hx, padT + plotH);
+                    sCtx.stroke();
+                    sCtx.setLineDash([]);
+
+                    krSpecHoverReadout.textContent =
+                        `Đồng vị ${chosen.mass}: ${chosen.note} • ⁸⁶Kr gắn với vạch chuẩn 605,78 nm`;
+                } else if (activeKrTab === 'laser') {
+                    // Phổ Laser Excimer KrF quanh 248 nm (dải 242 – 254 nm)
+                    sCtx.font = '10px "JetBrains Mono", monospace';
+                    sCtx.textAlign = 'center';
+                    [242, 245, 248, 251, 254].forEach(wl => {
+                        const r = (wl - 242) / 12;
+                        const x = padL + r * plotW;
+                        sCtx.fillStyle = wl === 248 ? '#ddd6fe' : '#94a3b8';
+                        sCtx.fillText(`${wl} nm`, x, padT + plotH + 20);
+                        sCtx.beginPath();
+                        sCtx.moveTo(x, padT);
+                        sCtx.lineTo(x, padT + plotH);
+                        sCtx.strokeStyle = wl === 248 ? 'rgba(139, 92, 246, 0.35)' : 'rgba(71, 85, 105, 0.18)';
+                        sCtx.stroke();
+                    });
+
+                    function evalLaser(r) {
+                        const wl = 242 + r * 12;
+                        const fluor = 88 * Math.exp(-Math.pow((wl - 248.4) / 2.2, 2));
+                        const laserBeam = 98 * Math.exp(-Math.pow((wl - 248.0) / 0.55, 2));
+                        return { wl, fluor, laserBeam };
+                    }
+
+                    sCtx.beginPath();
+                    for (let px = 0; px <= plotW; px++) {
+                        const { fluor } = evalLaser(px / plotW);
+                        const y = padT + plotH * (1 - fluor / 100);
+                        if (px === 0) sCtx.moveTo(padL + px, y);
+                        else sCtx.lineTo(padL + px, y);
+                    }
+                    sCtx.strokeStyle = 'rgba(6, 182, 212, 0.75)';
+                    sCtx.lineWidth = 2;
+                    sCtx.stroke();
+
+                    sCtx.save();
+                    sCtx.setLineDash([5, 4]);
+                    sCtx.beginPath();
+                    for (let px = 0; px <= plotW; px++) {
+                        const { laserBeam } = evalLaser(px / plotW);
+                        const y = padT + plotH * (1 - laserBeam / 100);
+                        if (px === 0) sCtx.moveTo(padL + px, y);
+                        else sCtx.lineTo(padL + px, y);
+                    }
+                    sCtx.strokeStyle = '#a78bfa';
+                    sCtx.lineWidth = 2.6;
+                    sCtx.stroke();
+                    sCtx.restore();
+
+                    const hx = padL + krHoverRatio * plotW;
+                    const pt = evalLaser(krHoverRatio);
+                    const hy = padT + plotH * (1 - Math.max(pt.fluor, pt.laserBeam) / 100);
+
+                    sCtx.strokeStyle = 'rgba(248, 250, 252, 0.45)';
+                    sCtx.setLineDash([3, 3]);
+                    sCtx.beginPath();
+                    sCtx.moveTo(hx, padT);
+                    sCtx.lineTo(hx, padT + plotH);
+                    sCtx.moveTo(padL, hy);
+                    sCtx.lineTo(padL + plotW, hy);
+                    sCtx.stroke();
+                    sCtx.setLineDash([]);
+
+                    sCtx.beginPath();
+                    sCtx.arc(hx, hy, 5, 0, Math.PI * 2);
+                    sCtx.fillStyle = '#8b5cf6';
+                    sCtx.fill();
+
+                    krSpecHoverReadout.textContent =
+                        `λ = ${pt.wl.toFixed(1).replace('.', ',')} nm • Huỳnh quang KrF*: ${Math.round(pt.fluor)}% • Chùm laser: ${Math.round(pt.laserBeam)}%`;
+                } else {
+                    // Hợp chất KrF2 & Độ phân cực (-80 °C đến +40 °C, khoảng 120 °C)
+                    sCtx.font = '10px "JetBrains Mono", monospace';
+                    sCtx.textAlign = 'center';
+                    [-80, -55, -30, -5, 20, 40].forEach(tempC => {
+                        const r = (tempC + 80) / 120;
+                        const x = padL + r * plotW;
+                        sCtx.fillStyle = '#94a3b8';
+                        sCtx.fillText(`${tempC} °C`, x, padT + plotH + 20);
+                        sCtx.beginPath();
+                        sCtx.moveTo(x, padT);
+                        sCtx.lineTo(x, padT + plotH);
+                        sCtx.strokeStyle = 'rgba(71, 85, 105, 0.18)';
+                        sCtx.stroke();
+                    });
+
+                    function evalKrf2(r) {
+                        const tempC = -80 + r * 120;
+                        const stab = Math.min(100, Math.max(5, 96 / (1 + Math.exp((tempC + 22) / 14))));
+                        const fluorAct = Math.min(100, Math.max(20, 42 + ((tempC + 80) / 120) * 52));
+                        return { tempC, stab, fluorAct };
+                    }
+
+                    sCtx.save();
+                    sCtx.setLineDash([5, 4]);
+                    sCtx.beginPath();
+                    for (let px = 0; px <= plotW; px++) {
+                        const { fluorAct } = evalKrf2(px / plotW);
+                        const y = padT + plotH * (1 - fluorAct / 100);
+                        if (px === 0) sCtx.moveTo(padL + px, y);
+                        else sCtx.lineTo(padL + px, y);
+                    }
+                    sCtx.strokeStyle = 'rgba(16, 185, 129, 0.8)';
+                    sCtx.lineWidth = 1.8;
+                    sCtx.stroke();
+                    sCtx.restore();
+
+                    sCtx.beginPath();
+                    for (let px = 0; px <= plotW; px++) {
+                        const { stab } = evalKrf2(px / plotW);
+                        const y = padT + plotH * (1 - stab / 100);
+                        if (px === 0) sCtx.moveTo(padL + px, y);
+                        else sCtx.lineTo(padL + px, y);
+                    }
+                    sCtx.strokeStyle = '#6366f1';
+                    sCtx.lineWidth = 2.6;
+                    sCtx.stroke();
+
+                    const hx = padL + krHoverRatio * plotW;
+                    const pt = evalKrf2(krHoverRatio);
+                    const hy = padT + plotH * (1 - pt.stab / 100);
+
+                    sCtx.strokeStyle = 'rgba(248, 250, 252, 0.45)';
+                    sCtx.setLineDash([3, 3]);
+                    sCtx.beginPath();
+                    sCtx.moveTo(hx, padT);
+                    sCtx.lineTo(hx, padT + plotH);
+                    sCtx.moveTo(padL, hy);
+                    sCtx.lineTo(padL + plotW, hy);
+                    sCtx.stroke();
+                    sCtx.setLineDash([]);
+
+                    sCtx.beginPath();
+                    sCtx.arc(hx, hy, 5, 0, Math.PI * 2);
+                    sCtx.fillStyle = '#6366f1';
+                    sCtx.fill();
+
+                    krSpecHoverReadout.textContent =
+                        `T = ${Math.round(pt.tempC)} °C • Độ bền KrF₂: ${Math.round(pt.stab)}% • Hoạt tính flo hóa: ${Math.round(pt.fluorAct)}%`;
+                }
+            }
+
+            krSpecCanvas.addEventListener('mousemove', (e) => {
+                const rect = krSpecCanvas.getBoundingClientRect();
+                const padL = 46;
+                const padR = 16;
+                const plotW = Math.max(40, rect.width - padL - padR);
+                krHoverRatio = Math.min(1, Math.max(0, (e.clientX - rect.left - padL) / plotW));
+                drawKrSpectrumChart();
+            });
+
+            window.addEventListener('resize', drawKrSpectrumChart);
+            drawKrSpectrumChart();
+
+
+            // =========================================================================
+            // 4. PHÒNG THÍ NGHIỆM ẢO HAI CHẾ ĐỘ (#lab)
+            // Chế độ 1: Phóng điện & Chưng cất phân đoạn
+            // Chế độ 2: Hấp phụ & Ứng dụng laser/KrF2 + Bảng Nhóm 18
+            // =========================================================================
+            const btnKrLabMode1 = document.getElementById('btnKrLabMode1');
+            const btnKrLabMode2 = document.getElementById('btnKrLabMode2');
+            const krDischargePanel = document.getElementById('krDischargePanel');
+            const krAdsorbPanel = document.getElementById('krAdsorbPanel');
+            const kr36LabNoteCard = document.getElementById('kr36LabNoteCard');
+            const kr36LabLeftTag = document.getElementById('kr36LabLeftTag');
+            const kr36LabRightTag = document.getElementById('kr36LabRightTag');
+
+            const krCurrentSlider = document.getElementById('krCurrentSlider');
+            const krCurrentVal = document.getElementById('krCurrentVal');
+            const krPressureSlider = document.getElementById('krPressureSlider');
+            const krPressureVal = document.getElementById('krPressureVal');
+
+            const btnStageCondense = document.getElementById('btnStageCondense');
+            const btnStageStripO2N2 = document.getElementById('btnStageStripO2N2');
+            const btnStagePurifyKrXe = document.getElementById('btnStagePurifyKrXe');
+
+            const krDominantLineReadout = document.getElementById('krDominantLineReadout');
+            const krPurityReadout = document.getElementById('krPurityReadout');
+            const krIntensityReadout = document.getElementById('krIntensityReadout');
+
+            const krTempKelvinSlider = document.getElementById('krTempKelvinSlider');
+            const krTempKelvinVal = document.getElementById('krTempKelvinVal');
+
+            const btnModeAdsorb = document.getElementById('btnModeAdsorb');
+            const btnModeInterferometry = document.getElementById('btnModeInterferometry');
+            const btnModeKrf2Synth = document.getElementById('btnModeKrf2Synth');
+
+            const krMode2PrimaryMetric = document.getElementById('krMode2PrimaryMetric');
+            const krMode2SecondaryMetric = document.getElementById('krMode2SecondaryMetric');
+            const krMode2DescText = document.getElementById('krMode2DescText');
+
+            const kr36LabCanvas = document.getElementById('kr36LabCanvas');
+            const lCtx = kr36LabCanvas.getContext('2d');
+            const kr36LabWrapper = document.getElementById('kr36-lab-wrapper');
+
+            let currentKrLabMode = 'discharge'; // 'discharge' | 'adsorb'
+            let dischargeCurrentMa = 28.0;
+            let gasPressureTorr = 4.5;
+            let fracStage = 'condense'; // 'condense' | 'strip' | 'purify'
+            let systemTempK = 120;
+            let systemMode = 'adsorb'; // 'adsorb' | 'interferometry' | 'krf2'
+
+            // Hạt phát sáng trong buồng thí nghiệm
+            const labGlowParticles = Array.from({ length: 22 }, (_, idx) => ({
+                rx: ((idx * 37) % 100) / 100,
+                ry: ((idx * 61 + 19) % 100) / 100,
+                vx: ((idx % 2 === 0 ? 1 : -1) * (0.04 + (idx % 5) * 0.015)),
+                vy: ((idx % 3 === 0 ? 1 : -1) * (0.03 + (idx % 4) * 0.012)),
+                col: idx % 3 === 0 ? '#10b981' : (idx % 3 === 1 ? '#06b6d4' : '#8b5cf6')
+            }));
+
+            function syncStageButtons() {
+                btnStageCondense.className = fracStage === 'condense'
+                    ? 'py-2 px-1.5 rounded-xl bg-cyan-400 text-slate-950 font-bold transition-all cursor-pointer'
+                    : 'py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-cyan-300 hover:border-cyan-400/50 font-bold transition-all cursor-pointer';
+
+                btnStageStripO2N2.className = fracStage === 'strip'
+                    ? 'py-2 px-1.5 rounded-xl bg-emerald-400 text-slate-950 font-bold transition-all cursor-pointer'
+                    : 'py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-emerald-300 hover:border-emerald-400/50 font-bold transition-all cursor-pointer';
+
+                btnStagePurifyKrXe.className = fracStage === 'purify'
+                    ? 'py-2 px-1.5 rounded-xl bg-violet-400 text-slate-950 font-bold transition-all cursor-pointer'
+                    : 'py-2 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-violet-300 hover:border-violet-400/50 font-bold transition-all cursor-pointer';
+            }
+
+            function syncSystemModeButtons() {
+                btnModeAdsorb.className = systemMode === 'adsorb'
+                    ? 'py-1.5 px-1.5 rounded-xl bg-emerald-400 text-slate-950 font-bold transition-all cursor-pointer'
+                    : 'py-1.5 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-emerald-300 hover:border-emerald-400/50 font-bold transition-all cursor-pointer';
+
+                btnModeInterferometry.className = systemMode === 'interferometry'
+                    ? 'py-1.5 px-1.5 rounded-xl bg-cyan-400 text-slate-950 font-bold transition-all cursor-pointer'
+                    : 'py-1.5 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-cyan-300 hover:border-cyan-400/50 font-bold transition-all cursor-pointer';
+
+                btnModeKrf2Synth.className = systemMode === 'krf2'
+                    ? 'py-1.5 px-1.5 rounded-xl bg-violet-400 text-slate-950 font-bold transition-all cursor-pointer'
+                    : 'py-1.5 px-1.5 rounded-xl bg-slate-900 border border-slate-800 text-violet-300 hover:border-violet-400/50 font-bold transition-all cursor-pointer';
+            }
+
+            function updateKr36LabReadouts() {
+                krCurrentVal.textContent = `${dischargeCurrentMa.toFixed(1).replace('.', ',')} mA`;
+                krPressureVal.textContent = `${gasPressureTorr.toFixed(1).replace('.', ',')} Torr`;
+
+                const optP = Math.exp(-Math.pow((gasPressureTorr - 4.5) / 4.0, 2));
+                const iNorm = (dischargeCurrentMa - 5) / 45;
+
+                if (fracStage === 'condense') {
+                    krDominantLineReadout.textContent = '557,0 nm & 587,1 nm';
+                    krPurityReadout.textContent = `${(96.8 + 2.4 * optP).toFixed(1).replace('.', ',')}% Kr`;
+                } else if (fracStage === 'strip') {
+                    krDominantLineReadout.textContent = '557,0 nm (Kr I • Lục)';
+                    krPurityReadout.textContent = `${(98.2 + 1.3 * optP).toFixed(1).replace('.', ',')}% Kr`;
+                } else {
+                    krDominantLineReadout.textContent = '605,78 nm & 810,4 nm';
+                    krPurityReadout.textContent = `${(99.4 + 0.5 * optP).toFixed(2).replace('.', ',')}% Kr`;
+                }
+
+                const intensity = Math.min(99.9, Math.max(12.0, 22 + iNorm * 68 * (0.5 + 0.5 * optP)));
+                krIntensityReadout.textContent = `${intensity.toFixed(1).replace('.', ',')}%`;
+
+                const tempC = Math.round(systemTempK - 273.15);
+                krTempKelvinVal.textContent = `${systemTempK} K (${tempC >= 0 ? '+' : '−'}${Math.abs(tempC)} °C)`;
+
+                if (systemMode === 'adsorb') {
+                    const adsPct = Math.min(98, Math.max(10, Math.round(96 / (1 + Math.exp((systemTempK - 165) / 38)))));
+                    krMode2PrimaryMetric.textContent = `Hấp phụ ~${adsPct}% (${systemTempK} K)`;
+                    krMode2SecondaryMetric.textContent = systemTempK < 140 ? 'Hấp phụ vật lý mạnh' : 'Giải hấp tăng dần';
+                    krMode2DescText.textContent = 'Zeolit và than hoạt tính hấp phụ Krypton mạnh ở nhiệt độ thấp (~77–130 K) nhờ tương tác lưỡng cực cảm ứng, hỗ trợ tách và làm giàu khí.';
+                } else if (systemMode === 'interferometry') {
+                    const deltaLam = (0.38 + ((systemTempK - 77) / 243) * 1.12).toFixed(2).replace('.', ',');
+                    krMode2PrimaryMetric.textContent = `Vạch ⁸⁶Kr 605,78 nm`;
+                    krMode2SecondaryMetric.textContent = `Độ rộng Δλ ≈ ${deltaLam} pm`;
+                    krMode2DescText.textContent = 'Làm lạnh nguồn phóng điện ⁸⁶Kr làm giảm giãn rộng Doppler của vạch 605,78 nm, từng phục vụ chuẩn mét 1960–1983 và đo giao thoa chính xác.';
+                } else {
+                    const stabPct = systemTempK <= 200
+                        ? Math.min(94, Math.max(25, Math.round(94 - Math.max(0, systemTempK - 85) * 0.45)))
+                        : Math.max(4, Math.round(25 * Math.exp(-(systemTempK - 200) / 26)));
+                    krMode2PrimaryMetric.textContent = `Độ bền KrF₂: ~${stabPct}%`;
+                    krMode2SecondaryMetric.textContent = systemTempK <= 220 ? 'Bền ở nhiệt độ thấp' : 'Dễ phân hủy nhiệt';
+                    krMode2DescText.textContent = 'KrF₂ được tổng hợp ở nhiệt độ thấp dưới tác dụng phóng điện hoặc quang hóa/nhiệt trên hỗn hợp Kr và F₂, nhưng phân hủy khi nhiệt độ tăng cao.';
+                }
+            }
+
+            btnKrLabMode1.addEventListener('click', () => {
+                currentKrLabMode = 'discharge';
+                btnKrLabMode1.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 shadow-kr-cyan transition-all cursor-pointer';
+                btnKrLabMode2.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-violet-300 hover:text-white transition-all cursor-pointer';
+                krDischargePanel.classList.remove('hidden');
+                krAdsorbPanel.classList.add('hidden');
+                kr36LabNoteCard.innerHTML = '<strong class="text-cyan-300">Phóng điện &amp; chưng cất phân đoạn:</strong> Dòng điện phóng điện (5–50 mA) kích thích electron va chạm tạo các vạch phát xạ sáng rõ, trong khi chưng cất phân đoạn tách Krypton từ không khí lỏng dựa trên chênh lệch nhiệt độ sôi.';
+                kr36LabLeftTag.textContent = 'CHẾ ĐỘ 1: PHÓNG ĐIỆN & CHƯNG CẤT PHÂN ĐOẠN';
+                kr36LabLeftTag.className = 'text-cyan-300';
+                kr36LabRightTag.textContent = 'Kr - 36 • [Ar] 3d¹⁰ 4s² 4p⁶';
+            });
+
+            btnKrLabMode2.addEventListener('click', () => {
+                currentKrLabMode = 'adsorb';
+                btnKrLabMode2.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-violet-400 text-slate-950 shadow-kr-violet transition-all cursor-pointer';
+                btnKrLabMode1.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer';
+                krAdsorbPanel.classList.remove('hidden');
+                krDischargePanel.classList.add('hidden');
+                kr36LabNoteCard.innerHTML = '<strong class="text-violet-300">Hấp phụ &amp; ứng dụng laser/KrF₂ (77 K – 320 K):</strong> So sánh hấp phụ trên zeolit/than hoạt tính, độ mảnh vạch giao thoa ⁸⁶Kr (605,78 nm) và độ bền hợp chất KrF₂ theo nhiệt độ.';
+                kr36LabLeftTag.textContent = 'CHẾ ĐỘ 2: HẤP PHỤ & ỨNG DỤNG LASER/KrF₂';
+                kr36LabLeftTag.className = 'text-violet-300';
+                kr36LabRightTag.textContent = '77 K – 320 K • Nhóm 18';
+            });
+
+            krCurrentSlider.addEventListener('input', (e) => {
+                dischargeCurrentMa = parseFloat(e.target.value);
+                updateKr36LabReadouts();
+            });
+
+            krPressureSlider.addEventListener('input', (e) => {
+                gasPressureTorr = parseFloat(e.target.value);
+                updateKr36LabReadouts();
+            });
+
+            btnStageCondense.addEventListener('click', () => {
+                fracStage = 'condense';
+                syncStageButtons();
+                updateKr36LabReadouts();
+            });
+
+            btnStageStripO2N2.addEventListener('click', () => {
+                fracStage = 'strip';
+                syncStageButtons();
+                updateKr36LabReadouts();
+            });
+
+            btnStagePurifyKrXe.addEventListener('click', () => {
+                fracStage = 'purify';
+                syncStageButtons();
+                updateKr36LabReadouts();
+            });
+
+            krTempKelvinSlider.addEventListener('input', (e) => {
+                systemTempK = parseFloat(e.target.value);
+                updateKr36LabReadouts();
+            });
+
+            btnModeAdsorb.addEventListener('click', () => {
+                systemMode = 'adsorb';
+                syncSystemModeButtons();
+                updateKr36LabReadouts();
+            });
+
+            btnModeInterferometry.addEventListener('click', () => {
+                systemMode = 'interferometry';
+                syncSystemModeButtons();
+                updateKr36LabReadouts();
+            });
+
+            btnModeKrf2Synth.addEventListener('click', () => {
+                systemMode = 'krf2';
+                syncSystemModeButtons();
+                updateKr36LabReadouts();
+            });
+
+            function resizeKr36LabCanvas() {
+                const rect = kr36LabWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                kr36LabCanvas.width = rect.width * dpr;
+                kr36LabCanvas.height = rect.height * dpr;
+                lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeKr36LabCanvas);
+            resizeKr36LabCanvas();
+
+            let lastKrLabTs = 0;
+            function renderKr36Lab(timestamp) {
+                if (!lastKrLabTs) lastKrLabTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastKrLabTs) / 1000);
+                lastKrLabTs = timestamp;
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = kr36LabCanvas.width / dpr;
+                const height = kr36LabCanvas.height / dpr;
+                if (width === 0 || height === 0) {
+                    requestAnimationFrame(renderKr36Lab);
+                    return;
+                }
+
+                lCtx.clearRect(0, 0, width, height);
+
+                const padX = 24;
+                const topY = 24;
+                const boxW = Math.max(160, width - padX * 2);
+                const boxH = Math.max(160, height - 105);
+
+                if (currentKrLabMode === 'discharge') {
+                    const iNorm = (dischargeCurrentMa - 5) / 45;
+                    const pNorm = (gasPressureTorr - 0.5) / 9.5;
+
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                    lCtx.strokeStyle = 'rgba(6, 182, 212, 0.45)';
+                    lCtx.lineWidth = 1.6;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, boxW, boxH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // Buồng phóng điện phía trên
+                    const tubeX = padX + 24;
+                    const tubeW = boxW - 48;
+                    const tubeY = topY + 22;
+                    const tubeH = 56;
+
+                    const glowGrad = lCtx.createLinearGradient(tubeX, 0, tubeX + tubeW, 0);
+                    glowGrad.addColorStop(0, `rgba(6, 182, 212, ${0.22 + iNorm * 0.45})`);
+                    glowGrad.addColorStop(0.5, `rgba(16, 185, 129, ${0.30 + iNorm * 0.55})`);
+                    glowGrad.addColorStop(1, `rgba(139, 92, 246, ${0.22 + iNorm * 0.45})`);
+                    lCtx.fillStyle = glowGrad;
+                    lCtx.beginPath();
+                    lCtx.roundRect(tubeX, tubeY, tubeW, tubeH, 10);
+                    lCtx.fill();
+
+                    // Các hạt phát sáng chuyển động theo dòng điện & áp suất
+                    const activeCount = Math.max(6, Math.round(8 + pNorm * 14));
+                    for (let i = 0; i < activeCount; i++) {
+                        const pt = labGlowParticles[i];
+                        pt.rx += pt.vx * dt * (0.6 + iNorm * 1.4);
+                        pt.ry += pt.vy * dt * (0.6 + iNorm * 1.4);
+                        if (pt.rx < 0.05) { pt.rx = 0.05; pt.vx = Math.abs(pt.vx); }
+                        if (pt.rx > 0.95) { pt.rx = 0.95; pt.vx = -Math.abs(pt.vx); }
+                        if (pt.ry < 0.15) { pt.ry = 0.15; pt.vy = Math.abs(pt.vy); }
+                        if (pt.ry > 0.85) { pt.ry = 0.85; pt.vy = -Math.abs(pt.vy); }
+
+                        const px = tubeX + pt.rx * tubeW;
+                        const py = tubeY + pt.ry * tubeH;
+                        lCtx.save();
+                        lCtx.shadowBlur = 10 + iNorm * 10;
+                        lCtx.shadowColor = pt.col;
+                        lCtx.fillStyle = pt.col;
+                        lCtx.beginPath();
+                        lCtx.arc(px, py, 3 + iNorm * 2.2, 0, Math.PI * 2);
+                        lCtx.fill();
+                        lCtx.restore();
+                    }
+
+                    lCtx.strokeStyle = '#94a3b8';
+                    lCtx.lineWidth = 1.8;
+                    lCtx.beginPath();
+                    lCtx.roundRect(tubeX, tubeY, tubeW, tubeH, 10);
+                    lCtx.stroke();
+
+                    // Vạch phát xạ phía dưới buồng
+                    const spPadL = padX + 34;
+                    const spPadR = padX + boxW - 20;
+                    const spTop = tubeY + tubeH + 26;
+                    const spBot = topY + boxH - 22;
+                    const spW = Math.max(40, spPadR - spPadL);
+                    const spH = Math.max(40, spBot - spTop);
+
+                    lCtx.strokeStyle = 'rgba(71, 85, 105, 0.35)';
+                    lCtx.lineWidth = 1;
+                    lCtx.strokeRect(spPadL, spTop, spW, spH);
+
+                    const lines = [
+                        { wl: '557,0 nm', h: 1.00, col: '#10b981' },
+                        { wl: '587,1 nm', h: 0.86, col: '#06b6d4' },
+                        { wl: '605,78 nm', h: 0.74, col: '#6366f1' },
+                        { wl: '810,4 nm', h: 0.90, col: '#8b5cf6' }
+                    ];
+
+                    lines.forEach((ln, idx) => {
+                        const x = spPadL + ((idx + 0.5) / lines.length) * spW;
+                        const amp = Math.min(1, ln.h * (0.28 + iNorm * 0.78));
+                        const barH = amp * (spH - 12);
+
+                        lCtx.strokeStyle = ln.col;
+                        lCtx.lineWidth = 3.5 + iNorm * 2;
+                        lCtx.beginPath();
+                        lCtx.moveTo(x, spBot);
+                        lCtx.lineTo(x, spBot - barH);
+                        lCtx.stroke();
+
+                        lCtx.font = 'bold 9.5px "JetBrains Mono", monospace';
+                        lCtx.textAlign = 'center';
+                        lCtx.fillStyle = '#cbd5e1';
+                        lCtx.fillText(ln.wl, x, spBot + 11);
+                    });
+
+                    const stageLabel = fracStage === 'condense'
+                        ? 'Ngưng tụ Kr (-153 °C)'
+                        : (fracStage === 'strip' ? 'Loại O2/N2 (-190 °C)' : 'Tách tinh khiết Kr/Xe');
+
+                    lCtx.textAlign = 'left';
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.fillStyle = '#67e8f9';
+                    lCtx.fillText(
+                        `DÒNG: ${dischargeCurrentMa.toFixed(1).replace('.', ',')} mA • ÁP SUẤT: ${gasPressureTorr.toFixed(1).replace('.', ',')} Torr`,
+                        padX,
+                        topY + boxH + 22
+                    );
+                    lCtx.fillStyle = '#6ee7b7';
+                    lCtx.fillText(
+                        `TẦNG CHƯNG CẤT: ${stageLabel.toUpperCase()}`,
+                        padX,
+                        topY + boxH + 38
+                    );
+                } else {
+                    // Chế độ 2: Thang nhiệt độ 77 K – 320 K & Hạt phát sáng/hấp phụ
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                    lCtx.strokeStyle = 'rgba(139, 92, 246, 0.45)';
+                    lCtx.lineWidth = 1.6;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, boxW, boxH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    const minK = 77;
+                    const maxK = 320;
+                    const barX = padX + 32;
+                    const barW = boxW - 64;
+                    const barY = topY + 46;
+                    const barH = 24;
+
+                    const tGrad = lCtx.createLinearGradient(barX, 0, barX + barW, 0);
+                    tGrad.addColorStop(0, '#06b6d4');
+                    tGrad.addColorStop(0.35, '#10b981');
+                    tGrad.addColorStop(0.75, '#8b5cf6');
+                    tGrad.addColorStop(1, '#6366f1');
+                    lCtx.fillStyle = tGrad;
+                    lCtx.beginPath();
+                    lCtx.roundRect(barX, barY, barW, barH, 8);
+                    lCtx.fill();
+
+                    const curX = barX + ((systemTempK - minK) / (maxK - minK)) * barW;
+                    lCtx.fillStyle = '#ffffff';
+                    lCtx.beginPath();
+                    lCtx.arc(curX, barY + barH * 0.5, 6.5, 0, Math.PI * 2);
+                    lCtx.fill();
+
+                    lCtx.font = 'bold 9.5px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#67e8f9';
+                    lCtx.fillText('77 K', barX, barY - 8);
+                    lCtx.textAlign = 'center';
+                    lCtx.fillStyle = '#6ee7b7';
+                    lCtx.fillText('Sôi Kr ~119,7 K', barX + ((119.735 - 77) / 243) * barW, barY - 8);
+                    lCtx.textAlign = 'right';
+                    lCtx.fillStyle = '#ddd6fe';
+                    lCtx.fillText('320 K', barX + barW, barY - 8);
+
+                    // Buồng tương tác phía dưới thang nhiệt độ
+                    const chY = barY + barH + 24;
+                    const chH = Math.max(70, topY + boxH - chY - 16);
+                    lCtx.fillStyle = 'rgba(2, 6, 23, 0.78)';
+                    lCtx.strokeStyle = 'rgba(6, 182, 212, 0.35)';
+                    lCtx.beginPath();
+                    lCtx.roundRect(barX, chY, barW, chH, 10);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    const thermalFactor = (systemTempK - 77) / 243;
+                    for (let i = 0; i < 16; i++) {
+                        const pt = labGlowParticles[i];
+                        pt.rx += pt.vx * dt * (0.4 + thermalFactor * 1.3);
+                        pt.ry += pt.vy * dt * (0.4 + thermalFactor * 1.3);
+                        if (pt.rx < 0.06) { pt.rx = 0.06; pt.vx = Math.abs(pt.vx); }
+                        if (pt.rx > 0.94) { pt.rx = 0.94; pt.vx = -Math.abs(pt.vx); }
+                        if (pt.ry < 0.16) { pt.ry = 0.16; pt.vy = Math.abs(pt.vy); }
+                        if (pt.ry > 0.84) { pt.ry = 0.84; pt.vy = -Math.abs(pt.vy); }
+
+                        const px = barX + pt.rx * barW;
+                        const py = chY + pt.ry * chH;
+                        lCtx.save();
+                        lCtx.shadowBlur = 10;
+                        lCtx.shadowColor = pt.col;
+                        lCtx.fillStyle = pt.col;
+                        lCtx.beginPath();
+                        lCtx.arc(px, py, 3.5, 0, Math.PI * 2);
+                        lCtx.fill();
+                        lCtx.restore();
+                    }
+
+                    const tempC = Math.round(systemTempK - 273.15);
+                    lCtx.textAlign = 'left';
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.fillStyle = '#ddd6fe';
+                    lCtx.fillText(
+                        `NHIỆT ĐỘ: ${systemTempK} K (${tempC >= 0 ? '+' : '−'}${Math.abs(tempC)} °C) • CHẾ ĐỘ: ${systemMode.toUpperCase()}`,
+                        padX,
+                        topY + boxH + 22
+                    );
+                    lCtx.fillStyle = '#67e8f9';
+                    lCtx.fillText(
+                        'NHÓM 18: He • Ne • Ar • Kr (36) • Xe • Rn',
+                        padX,
+                        topY + boxH + 38
+                    );
+                }
+
+                requestAnimationFrame(renderKr36Lab);
+            }
+
+            updateKr36LabReadouts();
+            requestAnimationFrame(renderKr36Lab);
+
+
+            // =========================================================================
+            // 5. TRẮC NGHIỆM 3 CÂU HỎI VỀ KRYPTON (Kr - 36) (#quiz)
+            // =========================================================================
+            const kr36QuizQuestions = [
+                {
+                    question: '1. Ai đã khám phá Krypton (Kr, Z = 36) vào năm 1898 bằng cách chưng cất phân đoạn không khí lỏng?',
+                    options: [
+                        'William Ramsay và Morris Travers',
+                        'Henri Moissan và Paul Émile Lecoq de Boisbaudran',
+                        'Dmitri Mendeleev và Lothar Meyer'
+                    ],
+                    correct: 0,
+                    explanation: 'Chính xác! Năm 1898, William Ramsay và Morris Travers đã phát hiện Krypton trong cặn bay hơi cuối cùng của không khí lỏng tại Luân Đôn.'
+                },
+                {
+                    question: '2. Từ năm 1960 đến 1983, chuẩn định nghĩa 1 mét quốc tế dựa trên đặc trưng nào của Krypton?',
+                    options: [
+                        '1 650 763,73 bước sóng chân không của vạch bức xạ 605,78 nm từ đồng vị ⁸⁶Kr',
+                        'Chu kỳ bán rã của đồng vị ⁸⁵Kr trong không khí chuẩn',
+                        'Bước sóng phát xạ laser excimer KrF ở 248 nm'
+                    ],
+                    correct: 0,
+                    explanation: 'Đúng vậy! Trong giai đoạn 1960–1983, 1 mét được định nghĩa bằng 1 650 763,73 bước sóng chân không của chuyển dịch quang phổ đặc trưng ở đồng vị ⁸⁶Kr (605,78 nm).'
+                },
+                {
+                    question: '3. Laser excimer KrF sử dụng Krypton phát bức xạ ở bước sóng nào trong công nghiệp quang khắc?',
+                    options: [
+                        'Bước sóng tử ngoại sâu 248 nm',
+                        'Bước sóng hồng ngoại xa 10,6 µm',
+                        'Bước sóng vi ba 2,45 GHz'
+                    ],
+                    correct: 0,
+                    explanation: 'Tuyệt vời! Laser excimer KrF phát bức xạ tử ngoại 248 nm, được ứng dụng rộng rãi trong quang khắc mạch tích hợp bán dẫn và gia công vi cấu trúc.'
+                }
+            ];
+
+            const kr36QuizContainer = document.getElementById('kr36QuizContainer');
+            const kr36QuizScore = document.getElementById('kr36QuizScore');
+            const resetKr36QuizBtn = document.getElementById('resetKr36QuizBtn');
+            let kr36UserAnswers = [null, null, null];
+
+            function renderKr36Quiz() {
+                kr36QuizContainer.innerHTML = '';
+                let score = 0;
+                kr36UserAnswers.forEach((ans, idx) => {
+                    if (ans === kr36QuizQuestions[idx].correct) score++;
+                });
+                kr36QuizScore.textContent = `${score} / 3`;
+
+                kr36QuizQuestions.forEach((q, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between space-y-4';
+
+                    const title = document.createElement('h4');
+                    title.className = 'font-bold text-white text-sm sm:text-base leading-snug';
+                    title.textContent = q.question;
+                    card.appendChild(title);
+
+                    const optsBox = document.createElement('div');
+                    optsBox.className = 'space-y-2';
+
+                    q.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const chosen = kr36UserAnswers[qIdx];
+                        const answered = chosen !== null;
+
+                        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ';
+                        if (!answered) {
+                            cls += 'bg-slate-900/90 border-slate-800 hover:border-cyan-400/60 text-slate-200';
+                        } else if (oIdx === q.correct) {
+                            cls += 'bg-emerald-950/75 border-emerald-400 text-emerald-200 font-semibold';
+                        } else if (oIdx === chosen) {
+                            cls += 'bg-rose-950/75 border-rose-500 text-rose-200';
+                        } else {
+                            cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+                        }
+
+                        btn.className = cls;
+                        btn.textContent = optText;
+                        btn.disabled = answered;
+                        btn.addEventListener('click', () => {
+                            kr36UserAnswers[qIdx] = oIdx;
+                            renderKr36Quiz();
+                        });
+                        optsBox.appendChild(btn);
+                    });
+
+                    card.appendChild(optsBox);
+
+                    const fb = document.createElement('div');
+                    if (kr36UserAnswers[qIdx] !== null) {
+                        const ok = kr36UserAnswers[qIdx] === q.correct;
+                        fb.className = `p-3 rounded-xl text-xs leading-relaxed ${
+                            ok
+                                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+                                : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                        }`;
+                        fb.innerHTML = `<strong>${ok ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.explanation}`;
+                    } else {
+                        fb.className = 'text-[11px] font-mono text-slate-500';
+                        fb.textContent = 'Chọn một phương án để kiểm tra và xem giải thích.';
+                    }
+                    card.appendChild(fb);
+
+                    kr36QuizContainer.appendChild(card);
+                });
+            }
+
+            resetKr36QuizBtn.addEventListener('click', () => {
+                kr36UserAnswers = [null, null, null];
+                renderKr36Quiz();
+            });
+
+            renderKr36Quiz();
+        });
+    </script>
+</body>
+</html>
